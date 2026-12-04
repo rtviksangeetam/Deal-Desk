@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deal Desk — Dubai Real Estate CRM</title>
+<meta name="description" content="Private, offline-first Dubai real estate CRM with a daily 50-point execution tracker and automatic Google Sheets sync.">
+<meta name="theme-color" content="#07080b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ink:'#07080b',panel:'#0e1118',panel2:'#141824',line:'#232838',brand:{100:'#d1fae5',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669'}},fontFamily:{sans:['Inter','ui-sans-serif','system-ui','Segoe UI','Roboto','sans-serif']}}}};
+</script>
+<style>
+:root{color-scheme:dark}
+*{-webkit-tap-highlight-color:transparent}
+body{background-image:radial-gradient(55rem 28rem at 50% -14%,rgba(16,185,129,.14),transparent 62%),radial-gradient(38rem 22rem at 108% 2%,rgba(56,189,248,.08),transparent 60%),radial-gradient(32rem 20rem at -12% 26%,rgba(139,92,246,.07),transparent 60%);background-attachment:fixed}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}
+.field{width:100%;min-height:46px;border-radius:.8rem;border:1px solid #232838;background:#0b0e15;padding:.55rem .8rem;font-size:16px;color:#e6edf6;outline:none;transition:border-color .15s,box-shadow .15s}
+.field:focus{border-color:rgba(16,185,129,.7);box-shadow:0 0 0 3px rgba(16,185,129,.14)}
+.field::placeholder{color:#5b6478}
+select.field{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c879c' stroke-width='2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right .7rem center;background-size:1rem;padding-right:2.2rem}
+textarea.field{min-height:84px;resize:vertical}
+input[type=datetime-local]{color-scheme:dark}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.field-label{display:block;margin-bottom:.35rem;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8590a5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;border-radius:.8rem;padding:0 .8rem;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;transition:transform .12s,background-color .15s,border-color .15s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(180deg,#10b981,#059669);color:#04140d;border:1px solid rgba(110,231,183,.4);box-shadow:0 10px 22px -14px rgba(16,185,129,.9)}
+.btn-secondary{background:#141824;color:#dbe4f0;border:1px solid #2a3042}
+.btn-soft{background:#12151f;color:#c3cddb;border:1px solid #262c3c;font-size:12px}
+.btn-danger{background:rgba(244,63,94,.1);color:#fda4af;border:1px solid rgba(244,63,94,.35)}
+.btn-wa{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}
+.btn-call{background:rgba(56,189,248,.12);color:#7dd3fc;border:1px solid rgba(56,189,248,.32)}
+.btn-cal{background:rgba(129,140,248,.12);color:#c7d2fe;border:1px solid rgba(129,140,248,.32)}
+.icon-btn{display:inline-flex;height:44px;width:44px;flex:0 0 auto;align-items:center;justify-content:center;border-radius:.8rem;border:1px solid #232838;background:#12151f;color:#93a0b5}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:9999px;border:1px solid #262c3c;background:#12151f;padding:0 .8rem;font-size:11.5px;font-weight:700;color:#a8b3c4;white-space:nowrap}
+.chip:active{background:#1a1f2c}
+.pill{display:inline-flex;max-width:100%;align-items:center;border-radius:9999px;border:1px solid #232838;background:#12151f;padding:.2rem .5rem;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#a8b3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill-hot{color:#fecdd3;background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.32)}
+.pill-warm{color:#fde68a;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.32)}
+.pill-nurture{color:#bae6fd;background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.28)}
+.pill-closed{color:#cbd5e1;background:rgba(148,163,184,.1);border-color:rgba(148,163,184,.25)}
+.pill-neutral{color:#a8b3c4;background:#12151f;border-color:#232838}
+.pill-overdue{color:#fecdd3;background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.32)}
+.pill-today{color:#fde68a;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.32)}
+.pill-upcoming{color:#a7f3d0;background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.28)}
+.edge-overdue{border-color:rgba(244,63,94,.45)}
+.edge-today{border-color:rgba(245,158,11,.45)}
+.edge-upcoming,.edge-none{border-color:#232838}
+.bar-overdue{background:#f43f5e}.bar-today{background:#f59e0b}.bar-upcoming{background:#10b981}.bar-none{background:#334155}
+.habit-row{display:flex;align-items:center;gap:.35rem;border:1px solid #232838;background:rgba(7,8,11,.4);border-radius:.8rem;padding:.25rem .5rem;transition:background-color .15s,border-color .15s}
+.habit-row.is-on{border-color:rgba(16,185,129,.42);background:rgba(16,185,129,.08)}
+.habit-box{display:flex;height:24px;width:24px;flex:0 0 auto;align-items:center;justify-content:center;border-radius:7px;border:1.5px solid #475569;color:transparent}
+.habit-box.is-on{background:#10b981;border-color:#34d399;color:#04140d}
+.streak-track{display:flex;width:100%;align-items:flex-end;height:36px;border-radius:6px;background:rgba(35,40,56,.4);overflow:hidden}
+.streak-fill{width:100%;border-radius:6px;background:#334155}
+.streak-fill.is-some{background:linear-gradient(180deg,#38bdf8,#0369a1)}
+.streak-fill.is-done{background:linear-gradient(180deg,#6ee7b7,#059669)}
+.tab{display:inline-flex;align-items:center;gap:.35rem;min-height:38px;border-radius:9999px;border:1px solid #232838;background:#0e1118;padding:0 .75rem;font-size:11.5px;font-weight:700;color:#94a3b8;white-space:nowrap}
+.tab-active{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.45);color:#6ee7b7}
+.tab-count{font-size:10px;font-variant-numeric:tabular-nums;opacity:.7}
+.modal{display:none}
+.modal.open{display:flex}
+.modal-panel{animation:sheetIn .22s cubic-bezier(.16,.84,.44,1)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(min-width:640px){@keyframes sheetIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}}
+.pulse-dot{animation:pulseDot 1.2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:.3}50%{opacity:1}}
+.spinner{display:inline-block;width:13px;height:13px;border-radius:9999px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{border-radius:.7rem;border:1px solid #2a3042;background:#141824;padding:.55rem .85rem;font-size:12px;font-weight:600;color:#e2e8f0;box-shadow:0 18px 40px -20px #000;animation:toastIn .2s ease-out;max-width:22rem;text-align:center}
+.toast-ok{border-color:rgba(16,185,129,.45);color:#a7f3d0}
+.toast-warn{border-color:rgba(245,158,11,.45);color:#fde68a}
+.toast-error{border-color:rgba(244,63,94,.45);color:#fecdd3}
+.toast-out{opacity:0;transform:translateY(6px);transition:all .25s}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb-safe{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
+.shell{transition:max-width .2s ease}
+.view-seg{display:inline-flex;flex:0 0 auto;gap:2px;border:1px solid #232838;background:#0e1118;border-radius:.7rem;padding:2px}
+.view-btn{display:inline-flex;height:34px;width:34px;align-items:center;justify-content:center;border-radius:.5rem;color:#7c879c}
+.view-btn.is-active{background:rgba(16,185,129,.16);color:#6ee7b7}
+.av{display:flex;height:37px;width:37px;flex:0 0 auto;align-items:center;justify-content:center;border-radius:11px;font-size:11px;font-weight:800}
+.av-hot{background:rgba(244,63,94,.14);color:#fecdd3}
+.av-warm{background:rgba(245,158,11,.14);color:#fde68a}
+.av-nurture{background:rgba(56,189,248,.12);color:#bae6fd}
+.av-closed{background:rgba(148,163,184,.12);color:#cbd5e1}
+.lrow{display:flex;align-items:stretch;border-bottom:1px solid rgba(35,40,56,.65)}
+.lrow:last-child{border-bottom:0}
+.kb-wrap{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.kb-col{display:flex;flex:0 0 78%;max-width:320px;flex-direction:column;scroll-snap-align:start;border:1px solid #232838;border-radius:16px;background:rgba(14,17,24,.72)}
+@media(min-width:640px){.kb-col{flex:1 1 220px;max-width:none}}
+.kb-body{display:flex;min-height:70px;flex-direction:column;gap:8px;padding:8px;transition:background .15s}
+.kb-body.drop-hot{background:rgba(16,185,129,.09);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(16,185,129,.45)}
+.kb-card{border:1px solid #232838;border-left-width:3px;border-radius:12px;background:#0d1017;padding:9px 10px;cursor:grab;touch-action:manipulation}
+.kb-card.dragging{opacity:.4}
+.a-chip{display:inline-flex;align-items:center;gap:5px;border-radius:9px;border:1px solid #232838;background:#12151f;padding:5px 8px;font-size:10px;font-weight:700;color:#a8b3c4;white-space:nowrap}
+.switch{position:relative;height:23px;width:40px;flex:0 0 auto;cursor:pointer;appearance:none;-webkit-appearance:none;border-radius:9999px;background:#2c3344;transition:background .15s}
+.switch:checked{background:#10b981}
+.switch::after{content:'';position:absolute;top:3px;left:3px;height:17px;width:17px;border-radius:9999px;background:#e2e8f0;transition:transform .15s}
+.switch:checked::after{transform:translateX(17px);background:#04140d}
+.map-row{display:flex;align-items:center;gap:8px;border:1px solid #232838;background:#0b0e15;border-radius:10px;padding:6px 8px}
+.map-row>span{flex:0 0 40%;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#8590a5}
+.map-row select{flex:1;min-width:0;min-height:34px;border-radius:8px;border:1px solid #232838;background:#12151f;color:#dbe4f0;font-size:12px;padding:0 6px}
+.csv-prev{max-height:132px;overflow:auto;border:1px solid #232838;border-radius:10px}
+.csv-prev table{width:100%;border-collapse:collapse;font-size:10.5px;color:#94a3b8}
+.csv-prev th,.csv-prev td{border-bottom:1px solid #1c2130;padding:4px 6px;text-align:left;white-space:nowrap}
+.csv-prev th{background:#12151f;color:#cbd5e1;font-weight:700}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid rgba(52,211,153,.65);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="min-h-screen bg-ink font-sans text-slate-200 antialiased">
+<div class="shell mx-auto w-full max-w-3xl px-4 pb-20 sm:px-6">
+
+  <header class="sticky top-0 z-30 -mx-4 mb-3 border-b border-line/60 bg-ink/85 px-4 py-2.5 backdrop-blur-xl sm:-mx-6 sm:px-6">
+    <div class="flex items-center gap-2.5">
+      <div class="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 text-[#04140d] shadow-lg shadow-brand-500/20">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-[12.5px] font-extrabold uppercase tracking-[0.18em] text-white">Deal Desk</p>
+        <p class="truncate text-[10px] font-medium text-slate-500">Dubai real estate · personal CRM</p>
+      </div>
+      <button id="syncBadge" type="button" class="flex min-h-[36px] items-center gap-1.5 rounded-full border border-line bg-panel px-2.5" aria-live="polite" aria-label="Cloud sync status">
+        <span id="syncDot" class="h-1.5 w-1.5 flex-none rounded-full bg-slate-500"></span>
+        <span id="syncText" class="text-[10px] font-semibold text-slate-400">Saved Locally</span>
+      </button>
+      <button id="settingsBtn" type="button" class="icon-btn" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.1a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.1a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="relative mb-4 overflow-hidden rounded-2xl border border-line bg-panel/90 shadow-[0_20px_50px_-30px_#000]">
+    <div class="pointer-events-none absolute -right-14 -top-24 h-48 w-48 rounded-full bg-brand-500/10 blur-2xl"></div>
+    <div class="relative p-3.5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[9.5px] font-bold uppercase tracking-[0.2em] text-slate-500">Daily execution score</p>
+          <div class="mt-1 flex items-end gap-1.5">
+            <span id="dailyScore" class="text-[34px] font-extrabold leading-none tracking-tight text-white">0</span>
+            <span class="mb-1 text-[11px] font-bold text-slate-500">/ 50 pts</span>
+            <span id="dailyTargetBadge" class="mb-1 hidden rounded-full bg-brand-500/15 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-brand-300">Target hit</span>
+          </div>
+        </div>
+        <div class="flex flex-none items-center gap-2">
+          <div class="text-right">
+            <p id="streakText" class="text-[11px] font-bold text-amber-300">Start a streak</p>
+            <p id="dueText" class="mt-0.5 text-[9.5px] text-slate-500">No leads yet</p>
+          </div>
+          <button id="dailyToggle" type="button" class="icon-btn" aria-expanded="true" aria-controls="dailyBody" aria-label="Toggle daily checklist">
+            <svg id="dailyChevron" viewBox="0 0 24 24" class="h-4 w-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-line/70">
+        <div id="dailyBar" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-500 to-brand-400 transition-all duration-500"></div>
+      </div>
+      <div id="dailyBody" class="mt-3">
+        <div class="mb-2.5 flex items-end justify-between gap-3 rounded-xl border border-line/70 bg-ink/40 px-2.5 py-2">
+          <div id="streakBars" class="flex items-end gap-1.5"></div>
+          <p class="text-right text-[9px] leading-tight text-slate-500">Last 7 days<br><span class="text-slate-400">full bar = 50 pts</span></p>
+        </div>
+        <div id="habitList" class="space-y-1.5"></div>
+        <p class="mt-2 text-center text-[9.5px] text-slate-600">Resets automatically at midnight · check the 7-day bar for consistency</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-4">
+    <div class="flex items-end justify-between gap-3">
+      <div class="min-w-0">
+        <h2 class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Lead pipeline</h2>
+        <p id="pipelineMeta" class="mt-1 text-[11px] text-slate-500">No leads yet</p>
+        <button type="button" class="js-clear-samples mt-1 hidden text-[10.5px] font-bold uppercase tracking-wide text-rose-300/80 underline decoration-dotted">Clear sample data</button>
+      </div>
+      <div class="flex flex-none items-center gap-1.5">
+        <button id="importBtn" type="button" class="icon-btn" aria-label="Import or restore leads" title="Import / restore">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M8 10l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </button>
+        <button id="addLeadBtn" type="button" class="btn btn-primary flex-none">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          New lead
+        </button>
+      </div>
+    </div>
+
+    <div id="autoStrip" class="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto"></div>
+
+    <div class="mt-2 flex items-center gap-2 rounded-xl border border-line bg-panel px-3">
+      <svg viewBox="0 0 24 24" class="h-4 w-4 flex-none text-slate-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+      <input id="searchInput" type="search" inputmode="search" placeholder="Search name, area, budget, notes…" aria-label="Search leads" class="min-h-[46px] w-full bg-transparent text-[13px] text-slate-100 outline-none placeholder:text-slate-500">
+      <button id="clearSearch" type="button" class="hidden h-8 w-8 flex flex-none items-center justify-center rounded-lg text-slate-400" aria-label="Clear search">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="mt-2.5 flex items-center gap-2">
+      <div id="filterTabs" class="no-scrollbar flex flex-1 gap-2 overflow-x-auto pb-1">
+        <button type="button" data-filter="all" class="tab">All <span class="tab-count" data-count="all">0</span></button>
+        <button type="button" data-filter="due" class="tab">Due / Overdue <span class="tab-count" data-count="due">0</span></button>
+        <button type="button" data-filter="hot" class="tab">Hot <span class="tab-count" data-count="hot">0</span></button>
+        <button type="button" data-filter="nurture" class="tab">Nurture <span class="tab-count" data-count="nurture">0</span></button>
+      </div>
+      <div id="viewToggle" class="view-seg" role="group" aria-label="Switch pipeline view">
+        <button type="button" class="view-btn" data-view="cards" aria-label="Detailed cards" aria-pressed="true" title="Detailed cards">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="15" width="18" height="5" rx="2"/></svg>
+        </button>
+        <button type="button" class="view-btn" data-view="list" aria-label="Compact list" aria-pressed="false" title="Compact list">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button type="button" class="view-btn" data-view="board" aria-label="Kanban board" aria-pressed="false" title="Kanban board">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="cardsWrap" class="mt-3"><div id="leadList" class="space-y-3"></div></div>
+    <div id="listWrap" class="mt-3 hidden"><div id="compactList" class="overflow-hidden rounded-2xl border border-line bg-panel/95"></div></div>
+    <div id="kanbanWrap" class="kb-wrap mt-3 hidden"></div>
+
+    <div id="emptyState" class="mt-3 hidden rounded-2xl border border-dashed border-line bg-panel/40 px-5 py-10 text-center">
+      <p class="text-[13px] font-semibold text-slate-300">Nothing here yet</p>
+      <p id="emptyStateText" class="mx-auto mt-1 max-w-xs text-[11.5px] leading-relaxed text-slate-500">Add your first Dubai client to start the pipeline.</p>
+      <button type="button" id="emptyAddBtn" class="btn btn-secondary mt-4">+ Add lead</button>
+    </div>
+  </section>
+  <section id="setupGuide" class="mt-8 rounded-2xl border border-line bg-panel/70 p-4">
+    <div class="flex items-center gap-2">
+      <span class="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-brand-500/15 text-[11px] font-extrabold text-brand-300">4</span>
+      <h2 class="text-[13px] font-bold text-white">Setup: Sheet sync + free hosting</h2>
+    </div>
+    <p class="mt-2 text-[11.5px] leading-relaxed text-slate-400">Everything runs on this device first. The Google Sheet is your private cloud copy — no paid tools, no server to maintain.</p>
+    <ol class="mt-3 space-y-2">
+      <li class="rounded-xl border border-line/70 bg-ink/40 p-3">
+        <p class="text-[12.5px] font-bold text-white">1. Create the sheet &amp; deploy <code class="rounded bg-panel2 px-1 py-0.5 text-[11px] font-semibold text-brand-300">Code.gs</code></p>
+        <ol class="mt-1.5 list-decimal space-y-1 pl-4 text-[11.5px] leading-relaxed text-slate-400">
+          <li>Open <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-300 underline decoration-dotted">sheets.new</a> in a normal browser tab (not an in-app browser), name it “Deal Desk”, then <span class="text-slate-200">Extensions → Apps Script</span>.</li>
+          <li class="text-slate-500">If that tab says <em>“Sorry, the file cannot be opened”</em>, use the standalone route instead: open <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-300 underline decoration-dotted">script.google.com → New project</a> (same Google account as the sheet), paste the code there, and set <code class="text-brand-300">CONFIG.SPREADSHEET_ID</code> to the long ID in the sheet URL.</li>
+          <li>Delete the stub code, paste all of <code class="text-brand-300">Code.gs</code>, and save (Ctrl/Cmd+S).</li>
+          <li><span class="text-slate-200">Deploy → New deployment → gear → Web app.</span> Execute as <em>Me</em>, Who has access <em>Anyone</em>, then Deploy and Authorize.</li>
+          <li>Copy the Web app URL (ends in <code class="text-brand-300">/exec</code>). The <code>Leads</code> and <code>Daily_Habits</code> tabs are created automatically on first sync.</li>
+          <li>Recommended: in the editor run <code class="text-brand-300">installDealDesk</code> once and authorize Mail + Calendar. You get a 07:00 briefing email and a calendar event (10-min popup) for every follow-up.</li>
+        </ol>
+      </li>
+      <li class="rounded-xl border border-line/70 bg-ink/40 p-3">
+        <p class="text-[12.5px] font-bold text-white">2. Paste the URL into this app</p>
+        <p class="mt-1.5 text-[11.5px] leading-relaxed text-slate-400">Tap the gear (or the sync badge) → paste the Web app URL → <span class="text-slate-200">Save settings</span>. The badge switches to “Synced ✓” and every lead, remark, reschedule and habit score is posted in the background. On a new phone or after clearing your browser, paste the same URL and tap <span class="text-slate-200">Pull / Sync from Sheet</span>.</p>
+      </li>
+      <li class="rounded-xl border border-line/70 bg-ink/40 p-3">
+        <p class="text-[12.5px] font-bold text-white">3. Host it free on GitHub Pages</p>
+        <ol class="mt-1.5 list-decimal space-y-1 pl-4 text-[11.5px] leading-relaxed text-slate-400">
+          <li>Create a new <span class="text-slate-200">public</span> repository (e.g. <code>deal-desk</code>) and upload <code>index.html</code> and <code>Code.gs</code> to the root.</li>
+          <li>Repo → <span class="text-slate-200">Settings → Pages → Source: Deploy from a branch → main → / (root) → Save</span>.</li>
+          <li>After about a minute open <code class="text-brand-300">https://&lt;your-username&gt;.github.io/deal-desk/</code>. On iPhone: Share → Add to Home Screen. On Android: menu → Add to Home screen.</li>
+        </ol>
+      </li>
+      <li class="rounded-xl border border-line/70 bg-ink/40 p-3">
+        <p class="text-[12.5px] font-bold text-white">4. Telegram nudges (free)</p>
+        <ol class="mt-1.5 list-decimal space-y-1 pl-4 text-[11.5px] leading-relaxed text-slate-400">
+          <li>In Telegram open <span class="text-slate-200">@BotFather</span> → <code>/newbot</code> → choose a name → copy the token.</li>
+          <li>Gear → <span class="text-slate-200">Telegram reminders</span> → paste the token → <span class="text-slate-200">Save &amp; connect</span>, then open your new bot and send <code>/start</code>.</li>
+          <li>Tap <span class="text-slate-200">Detect</span> to link the chat, then <span class="text-slate-200">Test ping</span>. Each due follow-up arrives with a written message, a WhatsApp button and ✅ Sent.</li>
+          <li>If no test arrives, run <code>setupTelegram</code> once in the Apps Script editor. Leave <span class="text-slate-200">Pull from Sheet on open</span> on so ✅ Sent taps land back in this app.</li>
+        </ol>
+      </li>
+    </ol>
+    <p class="mt-3 rounded-xl border border-amber-400/25 bg-amber-400/5 px-2.5 py-2 text-[10.5px] leading-relaxed text-amber-200/80">Tip: the Web app URL is your private endpoint — anyone who has it can write to your sheet. Keep it out of public repos.</p>
+  </section>
+
+  <footer class="mt-8 border-t border-line/60 pt-4 text-center">
+    <p class="text-[10px] text-slate-600">Private by design — leads live in this browser and your own Google Sheet.</p>
+  </footer>
+</div>
+
+<div id="leadModal" class="modal fixed inset-0 z-50 items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="leadModal"></div>
+  <div class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-panel shadow-2xl sm:max-w-lg sm:rounded-2xl">
+    <div class="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
+      <div class="min-w-0">
+        <h2 id="leadModalTitle" class="text-[15px] font-bold text-white">New lead</h2>
+        <p class="truncate text-[10.5px] text-slate-500">Saved locally, then synced to your sheet.</p>
+      </div>
+      <button type="button" data-close="leadModal" class="icon-btn" aria-label="Close form">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="leadForm" class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 pb-safe" novalidate>
+      <div>
+        <label class="field-label" for="f_name">Client name <span class="text-rose-400">*</span></label>
+        <input id="f_name" name="name" type="text" class="field" placeholder="e.g. Aarav Mehta" autocomplete="off" required>
+      </div>
+      <div>
+        <label class="field-label" for="f_phone">Phone / WhatsApp</label>
+        <input id="f_phone" name="phone" type="tel" class="field font-mono" placeholder="+971 50 123 4567" value="+971" autocomplete="off">
+        <p class="mt-1 text-[10px] text-slate-500">Auto-formats to <span class="text-slate-400">+971…</span> so WhatsApp opens the right chat.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="field-label" for="f_stage">Lead stage</label>
+          <select id="f_stage" class="field">
+            <option>Hot (Ready Now)</option>
+            <option>Warm (1-3 Months)</option>
+            <option>Long-Term / Nurture</option>
+            <option>Closed</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="f_strategy">Strategy</label>
+          <select id="f_strategy" class="field">
+            <option>Capital Appreciation / Flip</option>
+            <option>High Rental Yield (ROI)</option>
+            <option>End-User</option>
+            <option>Distressed Deal</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="field-label" for="f_budget">Budget (AED)</label>
+          <input id="f_budget" type="number" min="0" step="50000" inputmode="numeric" class="field" placeholder="1850000">
+        </div>
+        <div>
+          <label class="field-label" for="f_followUp">Next follow-up</label>
+          <input id="f_followUp" type="datetime-local" class="field text-[13.5px]">
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="f_areas">Preferred areas</label>
+        <input id="f_areas" type="text" class="field" placeholder="JVC, Business Bay, Off-Plan…" autocomplete="off">
+        <div id="areaChips" class="mt-1.5 flex flex-wrap gap-1.5">
+          <button type="button" data-area="JVC" class="chip !min-h-[32px] !px-2.5 !text-[10.5px]">JVC</button>
+          <button type="button" data-area="Business Bay" class="chip !min-h-[32px] !px-2.5 !text-[10.5px]">Business Bay</button>
+          <button type="button" data-area="Dubai Marina" class="chip !min-h-[32px] !px-2.5 !text-[10.5px]">Dubai Marina</button>
+          <button type="button" data-area="Downtown" class="chip !min-h-[32px] !px-2.5 !text-[10.5px]">Downtown</button>
+          <button type="button" data-area="Dubai Hills" class="chip !min-h-[32px] !px-2.5 !text-[10.5px]">Dubai Hills</button>
+          <button type="button" data-area="Off-Plan" class="chip !min-h-[32px] !px-2.5 !text-[10.5px]">Off-Plan</button>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="f_action">Next action / task</label>
+        <input id="f_action" type="text" class="field" placeholder="Send 3 JVC yield comps + service charge breakdown" autocomplete="off">
+      </div>
+      <div>
+        <label class="field-label" for="f_remark">New remark <span class="font-medium normal-case tracking-normal text-slate-500">(appended with timestamp)</span></label>
+        <textarea id="f_remark" class="field" rows="3" placeholder="What was said on the call? Objections, budget changes, next step…"></textarea>
+      </div>
+      <div id="existingNotes"></div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" data-close="leadModal" class="btn btn-secondary flex-1">Cancel</button>
+        <button type="submit" class="btn btn-primary flex-[1.4]">Save lead</button>
+      </div>
+      <button type="button" id="deleteLeadBtn" class="btn btn-danger hidden w-full">Delete lead</button>
+    </form>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal fixed inset-0 z-50 items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="settingsModal"></div>
+  <div class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-panel shadow-2xl sm:max-w-lg sm:rounded-2xl">
+    <div class="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
+      <div class="min-w-0">
+        <h2 id="settingsTitle" class="text-[15px] font-bold text-white">Settings &amp; sync</h2>
+        <p class="truncate text-[10.5px] text-slate-500"><span id="lastSyncText">Never synced</span></p>
+      </div>
+      <button type="button" data-close="settingsModal" class="icon-btn" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="settingsForm" class="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4 pb-safe" novalidate>
+      <div>
+        <label class="field-label" for="s_webhook">Google Sheets Web App URL</label>
+        <input id="s_webhook" type="url" inputmode="url" class="field text-[12.5px]" placeholder="https://script.google.com/macros/s/AKfy…/exec" autocomplete="off" spellcheck="false">
+        <p class="mt-1 text-[10px] leading-relaxed text-slate-500">From <span class="text-slate-400">Apps Script → Deploy → Web app</span>. Leave empty to work purely offline. See the 3-step setup guide at the bottom of the page.</p>
+      </div>
+      <div>
+        <label class="field-label" for="s_greeting">WhatsApp greeting template</label>
+        <textarea id="s_greeting" class="field text-[12.5px]" rows="3"></textarea>
+        <p class="mt-1 text-[10px] text-slate-500">Placeholders: <span class="text-slate-400">{name} {full_name} {area} {budget} {action} {stage}</span></p>
+      </div>
+      <div class="flex gap-2">
+        <button type="submit" class="btn btn-primary flex-1">Save settings</button>
+        <button type="button" id="pullBtn" class="btn btn-secondary flex-1">Pull / Sync from Sheet</button>
+      </div>
+      <div class="rounded-xl border border-line/70 bg-ink/40 p-3">
+        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Backup this device</p>
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <button type="button" id="exportJsonBtn" class="btn btn-soft">Export JSON</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-soft">Export CSV</button>
+        </div>
+        <button type="button" id="importSettingsBtn" class="btn btn-soft mt-2 w-full">Import / restore…</button>
+        <button type="button" class="js-clear-samples btn btn-soft mt-2 hidden w-full">Clear sample data</button>
+        <button type="button" id="resetBtn" class="btn btn-danger mt-2 w-full">Reset all local data</button>
+        <p class="mt-2 text-[10px] leading-relaxed text-slate-500">Reset only clears this browser. Your Google Sheet stays untouched.</p>
+      </div>
+      <div class="rounded-xl border border-line/70 bg-ink/40 p-3">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Automations</p>
+          <button type="button" id="runAutoBtn" class="text-[10px] font-extrabold uppercase tracking-wide text-brand-300">Run now</button>
+        </div>
+        <div class="mt-2.5 space-y-2.5">
+          <label class="flex items-start justify-between gap-3">
+            <span class="min-w-0"><span class="block text-[11.5px] font-semibold text-slate-200">Follow-up cadence</span><span class="block text-[10px] leading-snug text-slate-500">Hot +2d · Warm +7d · Nurture +30d whenever no date is set</span></span>
+            <input type="checkbox" id="a_cadence" class="switch" aria-label="Follow-up cadence">
+          </label>
+          <label class="flex items-start justify-between gap-3">
+            <span class="min-w-0"><span class="block text-[11.5px] font-semibold text-slate-200">Lift overdue follow-ups</span><span class="block text-[10px] leading-snug text-slate-500">Once a day, pull overdue dates up to today</span></span>
+            <input type="checkbox" id="a_lift" class="switch" aria-label="Lift overdue follow-ups">
+          </label>
+          <label class="flex items-start justify-between gap-3">
+            <span class="min-w-0"><span class="block text-[11.5px] font-semibold text-slate-200">Auto-nurture cold leads</span><span class="block text-[10px] leading-snug text-slate-500">Move inactive Hot / Warm leads to Nurture</span></span>
+            <input type="checkbox" id="a_nurture" class="switch" aria-label="Auto-nurture cold leads">
+          </label>
+          <label class="flex items-start justify-between gap-3">
+            <span class="min-w-0"><span class="block text-[11.5px] font-semibold text-slate-200">Pull from Sheet on open</span><span class="block text-[10px] leading-snug text-slate-500">Restore the latest cloud data at every launch</span></span>
+            <input type="checkbox" id="a_pull" class="switch" aria-label="Pull from Sheet on open">
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="block"><span class="field-label">Stale after (days)</span><input id="a_stale" type="number" min="1" max="180" class="field"></label>
+            <label class="block"><span class="field-label">Nurture after (days)</span><input id="a_nurtureDays" type="number" min="1" max="365" class="field"></label>
+          </div>
+        </div>
+        <div id="autoLogList" class="mt-2.5 space-y-1.5"></div>
+      </div>
+      <div class="rounded-xl border border-line/70 bg-ink/40 p-3">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Telegram reminders</p>
+          <span id="tgState" class="pill pill-neutral">Off</span>
+        </div>
+        <p id="tgStatus" class="mt-1.5 text-[10px] leading-relaxed text-slate-500">Not linked yet — paste the token, save, then send /start to your bot.</p>
+        <div class="mt-2.5 space-y-2.5">
+          <div>
+            <label class="field-label" for="tg_token">Bot token from @BotFather</label>
+            <input id="tg_token" type="text" class="field font-mono text-[11.5px]" placeholder="1234567890:AAH…" autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <span class="field-label">Your chat ID</span>
+            <div class="flex gap-2">
+              <input id="tg_chat" type="text" class="field font-mono text-[11.5px]" placeholder="Filled by Detect" autocomplete="off" spellcheck="false">
+              <button type="button" id="tgDetectBtn" class="btn btn-soft flex-none">Detect</button>
+            </div>
+          </div>
+          <label class="flex items-start justify-between gap-3">
+            <span class="min-w-0"><span class="block text-[11.5px] font-semibold text-slate-200">Send reminders</span><span class="block text-[10px] leading-snug text-slate-500">One lead at a time, message already written</span></span>
+            <input type="checkbox" id="tg_on" class="switch" aria-label="Send Telegram reminders">
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="block"><span class="field-label">Digest</span><input id="tg_hour" type="number" min="0" max="23" class="field !min-h-[42px] text-[13px]"></label>
+            <label class="block"><span class="field-label">From</span><input id="tg_from" type="number" min="0" max="23" class="field !min-h-[42px] text-[13px]"></label>
+            <label class="block"><span class="field-label">To</span><input id="tg_to" type="number" min="0" max="23" class="field !min-h-[42px] text-[13px]"></label>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="tgSaveBtn" class="btn btn-primary flex-1">Save &amp; connect</button>
+            <button type="button" id="tgTestBtn" class="btn btn-secondary flex-1">Test ping</button>
+          </div>
+          <p class="text-[10px] leading-relaxed text-slate-500">Free — Telegram's Bot API. <span class="text-slate-400">@BotFather → /newbot</span> → paste the token → Save → send <code class="text-brand-300">/start</code> to your bot → Detect. Every nudge arrives with 💬 WhatsApp, ✅ Sent, ⏰ +2 days and 🚫 Pause buttons.</p>
+        </div>
+      </div>
+      <div class="rounded-xl border border-line/70 bg-ink/40 p-3">
+        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">How sync works</p>
+        <ul class="mt-2 space-y-1 text-[11px] leading-relaxed text-slate-400">
+          <li>• Every lead edit, remark, reschedule and habit score posts in the background.</li>
+          <li>• Rows are upserted by Lead ID, so edits never duplicate.</li>
+          <li>• Need this CRM on another device? Paste the same URL there and tap Pull.</li>
+          <li>• Reminders live in Apps Script: a 07:00 briefing email plus one Google Calendar event per follow-up with a 10-min popup reminder.</li>
+        </ul>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="remarkModal" class="modal fixed inset-0 z-50 items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="remarkTitle">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="remarkModal"></div>
+  <div class="modal-panel relative w-full rounded-t-3xl border border-line bg-panel shadow-2xl sm:max-w-md sm:rounded-2xl">
+    <div class="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
+      <div class="min-w-0">
+        <h2 id="remarkTitle" class="text-[15px] font-bold text-white">Log a remark</h2>
+        <p id="remarkLeadName" class="truncate text-[10.5px] text-slate-500">Client</p>
+      </div>
+      <button type="button" data-close="remarkModal" class="icon-btn" aria-label="Close remark form">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="remarkForm" class="px-4 py-4 pb-safe" novalidate>
+      <label class="field-label" for="remarkText">Call summary / note</label>
+      <textarea id="remarkText" class="field" rows="4" placeholder="Called about the Marina 2BR — wants a service-charge breakdown before viewing."></textarea>
+      <p class="mt-1 text-[10px] text-slate-500">Saved with date &amp; time. History is never overwritten.</p>
+      <div class="mt-3 flex gap-2">
+        <button type="button" data-close="remarkModal" class="btn btn-secondary flex-1">Cancel</button>
+        <button type="submit" class="btn btn-primary flex-1">Save remark</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="draftModal" class="modal fixed inset-0 z-50 items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="draftTitle">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="draftModal"></div>
+  <div class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-panel shadow-2xl sm:max-w-lg sm:rounded-2xl">
+    <div class="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
+      <div class="min-w-0">
+        <h2 id="draftTitle" class="text-[15px] font-bold text-white">Ready to send</h2>
+        <p id="draftMeta" class="truncate text-[10.5px] text-slate-500">Client</p>
+      </div>
+      <button type="button" data-close="draftModal" class="icon-btn" aria-label="Close draft">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 pb-safe">
+      <div id="draftVariants" class="no-scrollbar flex gap-1.5 overflow-x-auto"></div>
+      <div>
+        <label class="field-label" for="draftText">Message — edit it if you want</label>
+        <textarea id="draftText" class="field text-[12.5px]" rows="7"></textarea>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="draftCopyBtn" class="btn btn-soft">Copy</button>
+        <a id="draftWa" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+      <button type="button" id="draftSentBtn" class="btn btn-primary w-full">Sent — log it &amp; set next touch</button>
+      <p class="text-[10px] leading-relaxed text-slate-500">Approving logs the message, marks the touch and schedules the next follow-up (Friday/Saturday pushed to Sunday).</p>
+    </div>
+  </div>
+</div>
+
+<div id="importModal" class="modal fixed inset-0 z-50 items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="importModal"></div>
+  <div class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-panel shadow-2xl sm:max-w-lg sm:rounded-2xl">
+    <div class="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
+      <div class="min-w-0">
+        <h2 id="importTitle" class="text-[15px] font-bold text-white">Import &amp; restore</h2>
+        <p class="truncate text-[10.5px] text-slate-500">Paste an enquiry, map a portal CSV, or restore a backup.</p>
+      </div>
+      <button type="button" data-close="importModal" class="icon-btn" aria-label="Close import">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="flex gap-1.5 border-b border-line/70 px-4 py-2">
+      <button type="button" class="tab" data-imp-tab="paste">Paste</button>
+      <button type="button" class="tab" data-imp-tab="csv">CSV</button>
+      <button type="button" class="tab" data-imp-tab="json">JSON backup</button>
+    </div>
+
+    <div class="min-h-0 flex-1 overflow-y-auto px-4 py-4 pb-safe">
+      <div data-imp-panel="paste" class="space-y-3">
+        <div>
+          <label class="field-label" for="pasteInput">Pasted enquiry / WhatsApp message</label>
+          <textarea id="pasteInput" class="field text-[12.5px]" rows="6" placeholder="Hi, this is Aarav Mehta (+971 55 418 2290). Looking for a 2BR in JVC, budget around AED 1.85M, ready by Q1."></textarea>
+        </div>
+        <div id="pastePreview" class="rounded-xl border border-line/70 bg-ink/40 p-2.5 text-[11.5px] text-slate-400">Paste a message to see what we can extract.</div>
+        <div class="flex gap-2">
+          <button type="button" id="pasteClearBtn" class="btn btn-secondary flex-1">Clear</button>
+          <button type="button" id="pasteUseBtn" class="btn btn-primary flex-[1.5]" disabled>Open in lead form</button>
+        </div>
+      </div>
+
+      <div data-imp-panel="csv" class="hidden space-y-3">
+        <input id="csvFile" type="file" accept=".csv,text/csv,text/plain" class="hidden">
+        <label for="csvFile" class="btn btn-secondary w-full">Choose CSV file</label>
+        <p id="csvMeta" class="text-[10.5px] leading-relaxed text-slate-500">Bayut / Property Finder exports, or any spreadsheet with a header row.</p>
+        <div id="csvMapping" class="space-y-1.5"></div>
+        <div id="csvPreview" class="csv-prev hidden"></div>
+        <label class="flex items-center justify-between gap-3 rounded-xl border border-line/70 bg-ink/40 px-3 py-2">
+          <span class="text-[11.5px] font-semibold text-slate-200">Skip leads whose phone already exists</span>
+          <input type="checkbox" id="csvDedupe" class="switch" checked aria-label="Skip duplicate phone numbers">
+        </label>
+        <button type="button" id="csvImportBtn" class="btn btn-primary w-full" disabled>Import CSV</button>
+      </div>
+
+      <div data-imp-panel="json" class="hidden space-y-3">
+        <input id="jsonFile" type="file" accept=".json,application/json" class="hidden">
+        <label for="jsonFile" class="btn btn-secondary w-full">Choose JSON backup</label>
+        <p id="jsonMeta" class="text-[10.5px] leading-relaxed text-slate-500">Use a file created by “Export JSON”. Leads are matched by ID and the newer record wins.</p>
+        <label class="flex items-start justify-between gap-3 rounded-xl border border-line/70 bg-ink/40 px-3 py-2">
+          <span class="min-w-0"><span class="block text-[11.5px] font-semibold text-slate-200">Replace local data</span><span class="block text-[10px] text-slate-500">Erase this device first, then restore the backup.</span></span>
+          <input type="checkbox" id="jsonReplace" class="switch" aria-label="Replace local data">
+        </label>
+        <button type="button" id="jsonRestoreBtn" class="btn btn-primary w-full" disabled>Restore backup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-4 z-[80] flex flex-col items-center gap-2 px-4"></div>
+<div class="hidden max-w-6xl" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+const LS={leads:'dd.leads.v1',habits:'dd.habits.v1',settings:'dd.settings.v1',ui:'dd.ui.v1',tomb:'dd.tomb.v1'};
+const DUBAI_OFFSET_MS=4*3600*1000; /* Asia/Dubai · UTC+4 all year, no DST */
+const TARGET=50;
+const STAGES=['Hot (Ready Now)','Warm (1-3 Months)','Long-Term / Nurture','Closed'];
+const STRATEGIES=['Capital Appreciation / Flip','High Rental Yield (ROI)','End-User','Distressed Deal'];
+const HABITS=[
+  {id:'morning',label:'Morning Dubai market read',sub:'10 mins · DLD, launches, news',pts:5},
+  {id:'calls',label:'10 investor calls / follow-ups',sub:'Tap +1 as you dial',pts:15,counter:true},
+  {id:'proposals',label:'2 tailored deal proposals sent',sub:'Yield deck or payment plan',pts:10},
+  {id:'viewing',label:'Physical viewing / face-to-face',sub:'On-site or office meeting',pts:15},
+  {id:'budget',label:'Strict budget & zero impulse spend',sub:'Daily spend checkpoint',pts:3},
+  {id:'recovery',label:'Sleep / hydration / workout',sub:'Recovery protocol',pts:2}
+];
+const DEFAULT_GREETING='Hi {name}, this is [Your Name] from [Your Agency] — following up on your search in {area} ({budget}). I have shortlisted a few options that match your brief. Is now a good time for a 5-minute call?';
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const ICON={
+  wa:'<svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.35-.5.05-1 .2-3.4-.7-2.9-1.2-4.7-4.2-4.9-4.4-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2.1 1-2.4.3-.3.6-.35.8-.35h.5c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.1.2-.3.4-.4.5-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.4.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.7.8 2 .9.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
+  note:'<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h10M5 18h6"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M4.2 7.4l2.1 2.1M17.7 14.5l2.1 2.1M3 12h3M18 12h3M4.2 16.6l2.1-2.1M17.7 9.5l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>',
+  send:'<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12 20 4l-6.5 16-2.4-6.1L4.5 12Z"/></svg>'
+};
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2=n=>String(n).padStart(2,'0');
+
+function dubaiParts(d){const x=new Date((d?d.getTime():Date.now())+DUBAI_OFFSET_MS);return {y:x.getUTCFullYear(),m:x.getUTCMonth(),d:x.getUTCDate(),dow:x.getUTCDay()}}
+function dayKey(d){const p=dubaiParts(d||new Date());return p.y+'-'+pad2(p.m+1)+'-'+pad2(p.d)}
+function dubaiMidnightInstant(offsetDays){const p=dubaiParts(new Date());return new Date(Date.UTC(p.y,p.m,p.d-(offsetDays||0),0,0,0,0)-DUBAI_OFFSET_MS)}
+function dubaiTodayYMD(){const p=dubaiParts(new Date());return {y:p.y,m:p.m,d:p.d}}
+function toDate(v){if(!v)return null;const d=v instanceof Date?v:new Date(v);return isNaN(d.getTime())?null:d}
+function toLocalInput(d){return dayKey(d)+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
+function fmtTime(d){return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+function fmtShort(d){return d.getDate()+' '+MONTHS[d.getMonth()]+' · '+fmtTime(d)}
+function fmtDateTime(v){const d=toDate(v);return d?d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+fmtTime(d):'—'}
+function fmtNoteTime(v){const d=toDate(v);if(!d)return '—';const now=new Date();return dayKey(d)===dayKey(now)?'Today '+fmtTime(d):fmtShort(d)}
+function fmtBudget(n){n=Number(n)||0;if(!n)return '—';if(n>=1e6){const m=n/1e6;return 'AED '+(m>=10?m.toFixed(0):m.toFixed(2).replace(/\.?0+$/,''))+'M'}if(n>=1000)return 'AED '+Math.round(n/1000)+'K';return 'AED '+n}
+function digitsOnly(v){return String(v||'').replace(/\D/g,'')}
+function normalizePhone(raw){let s=String(raw||'').trim();if(!s)return '';let d=s.replace(/\D/g,'');if(!d)return '';if(d.indexOf('00')===0)d=d.slice(2);if(!s.startsWith('+')){if(d.charAt(0)==='0')d='971'+d.slice(1);else if(/^(5\d{8}|[2-9]\d{8})$/.test(d))d='971'+d}return d?'+'+d:''}
+function prettyPhone(raw){const n=normalizePhone(raw);if(!n)return '';const d=n.slice(1);if(d.indexOf('971')===0){const rest=d.slice(3);if(rest.length===9)return '+971 '+rest.slice(0,2)+' '+rest.slice(2,5)+' '+rest.slice(5);return '+971 '+rest}return n}
+function startOfToday(){return dubaiMidnightInstant(0)}
+
+function urgency(lead){
+  const d=toDate(lead.followUp);
+  if(!d)return {key:'none',label:'No follow-up',when:'No follow-up scheduled',card:'edge-none',bar:'bar-none',pill:'pill-neutral',text:'text-slate-400',icon:'text-slate-500'};
+  const t0=startOfToday(),t1=new Date(t0.getTime()+864e5),now=new Date(),time=fmtTime(d);
+  if(d<t0)return {key:'overdue',label:'OVERDUE',when:'Overdue since '+fmtShort(d),card:'edge-overdue',bar:'bar-overdue',pill:'pill-overdue',text:'text-rose-300',icon:'text-rose-400'};
+  if(d<t1)return {key:'today',label:'DUE TODAY',when:(d<now?'Due now · ':'Due today · ')+time,card:'edge-today',bar:'bar-today',pill:'pill-today',text:'text-amber-300',icon:'text-amber-400'};
+  const days=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-t0)/864e5);
+  if(days===1)return {key:'upcoming',label:'TOMORROW',when:'Tomorrow · '+time,card:'edge-upcoming',bar:'bar-upcoming',pill:'pill-upcoming',text:'text-brand-300',icon:'text-brand-400'};
+  return {key:'upcoming',label:days<=7?'IN '+days+' DAYS':'UPCOMING',when:fmtShort(d),card:'edge-upcoming',bar:'bar-upcoming',pill:'pill-upcoming',text:'text-brand-300',icon:'text-brand-400'};
+}
+
+function download(filename,content,type){const blob=new Blob([content],{type:type||'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function toCsv(rows){return rows.map(r=>r.map(c=>{const s=c==null?'':String(c);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\r\n')}
+async function copyText(text){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}}catch(e){}try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}}
+
+let state={leads:[],habits:{},tombstones:{},settings:{webhookUrl:'',greeting:DEFAULT_GREETING,lastSync:'',lastPull:'',tg:{token:'',chat:'',on:false,hour:7,from:9,to:21}},ui:{filter:'all',search:'',dailyCollapsed:false,view:'cards'}};
+let currentDayKey=dayKey();
+const expandedNotes=new Set();
+let editingId=null,remarkLeadId=null,deleteTimer=null;
+
+function safeParse(raw,fallback){try{const v=JSON.parse(raw);return v==null?fallback:v}catch(e){return fallback}}
+function saveLeads(){try{localStorage.setItem(LS.leads,JSON.stringify(state.leads))}catch(e){console.warn('localStorage full',e)}}
+function saveHabits(){try{localStorage.setItem(LS.habits,JSON.stringify(state.habits))}catch(e){}}
+function saveSettings(){try{localStorage.setItem(LS.settings,JSON.stringify(state.settings))}catch(e){}}
+function saveUi(){try{localStorage.setItem(LS.ui,JSON.stringify(state.ui))}catch(e){}}
+function saveTombstones(){try{localStorage.setItem(LS.tomb,JSON.stringify(state.tombstones))}catch(e){}}
+function isDeleted(id){return !!state.tombstones[id]}
+function addTombstone(id,at,silent){
+  if(!id)return;
+  const stamp=at||new Date().toISOString();
+  const prev=state.tombstones[id];
+  if(!prev||(Date.parse(stamp)||0)>(Date.parse(prev)||0))state.tombstones[id]=stamp;
+  const keys=Object.keys(state.tombstones);
+  if(keys.length>600){
+    keys.sort(function(a,b){return String(state.tombstones[a]).localeCompare(String(state.tombstones[b]))});
+    keys.slice(0,keys.length-500).forEach(function(k){delete state.tombstones[k]});
+  }
+  if(!silent)saveTombstones();
+}
+function loadState(){
+  const leadsRaw=localStorage.getItem(LS.leads);
+  if(leadsRaw===null){state.leads=sampleLeads();saveLeads()}
+  else{const l=safeParse(leadsRaw,[]);state.leads=Array.isArray(l)?l.filter(x=>x&&x.id):[]}
+  const habitsRaw=localStorage.getItem(LS.habits);
+  const h=safeParse(habitsRaw,{});
+  state.habits=(h&&typeof h==='object'&&!Array.isArray(h))?h:{};
+  const s=safeParse(localStorage.getItem(LS.settings),{});
+  if(s&&typeof s==='object')Object.assign(state.settings,s);
+  if(!state.settings.greeting)state.settings.greeting=DEFAULT_GREETING;
+  const u=safeParse(localStorage.getItem(LS.ui),{});
+  if(u&&typeof u==='object')Object.assign(state.ui,u);
+  const tombstones=safeParse(localStorage.getItem(LS.tomb),{});
+  state.tombstones=(tombstones&&typeof tombstones==='object'&&!Array.isArray(tombstones))?tombstones:{};
+  currentDayKey=dayKey();
+}
+
+function toast(msg,kind){
+  const host=$('#toasts');if(!host)return;
+  const el=document.createElement('div');
+  el.className='toast '+(kind==='error'?'toast-error':kind==='warn'?'toast-warn':'toast-ok');
+  el.textContent=msg;host.appendChild(el);
+  setTimeout(()=>{el.classList.add('toast-out');setTimeout(()=>el.remove(),260)},kind==='error'?4600:2800);
+}
+
+const syncQueue=[];
+let syncing=false,retryTimer=null,badgeTimer=null;
+function hasWebhook(){return !!String(state.settings.webhookUrl||'').trim()}
+function setSyncBadge(kind,detail){
+  const dot=$('#syncDot'),text=$('#syncText');if(!dot||!text)return;
+  clearTimeout(badgeTimer);
+  const map={local:{dot:'bg-slate-500',label:'Saved Locally',cls:'text-slate-400'},cloud:{dot:'bg-brand-400',label:'Cloud Sync On',cls:'text-brand-300'},syncing:{dot:'bg-amber-400',label:'Syncing…',cls:'text-amber-300'},synced:{dot:'bg-brand-400',label:'Synced ✓',cls:'text-brand-300'},error:{dot:'bg-rose-500',label:'Sync Failed',cls:'text-rose-300'}};
+  const m=map[kind]||map.local;
+  dot.className='h-1.5 w-1.5 flex-none rounded-full '+m.dot+(kind==='syncing'?' pulse-dot':'');
+  text.className='text-[10px] font-semibold '+m.cls;
+  text.textContent=detail?m.label+' · '+detail:m.label;
+  if(kind==='synced'&&hasWebhook())badgeTimer=setTimeout(()=>setSyncBadge('cloud'),2600);
+}
+function syncKey(job){const d=job.data||{};return job.type+':'+(d.id||d.date||job.id||'')}
+function enqueue(job){
+  if(!hasWebhook()){setSyncBadge('local');return}
+  const key=syncKey(job);
+  const i=syncQueue.findIndex(j=>syncKey(j)===key);
+  if(i>=0)syncQueue.splice(i,1);
+  syncQueue.push(job);
+  if(syncQueue.length>40)syncQueue.splice(0,syncQueue.length-40);
+  processQueue();
+}
+function syncLead(lead){enqueue({type:'lead',data:lead})}
+function syncDelete(id){enqueue({type:'deleteLead',id:id,data:{id:id,deletedAt:state.tombstones[id]||new Date().toISOString()}})}
+async function postToSheet(job){
+  const url=String(state.settings.webhookUrl||'').trim();
+  if(!url)throw new Error('No webhook URL saved');
+  const payload={type:job.type,data:job.data||null,id:job.id||null,clientTs:new Date().toISOString(),app:'deal-desk'};
+  await fetch(url,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true});
+}
+async function verifyJob(job){
+  const url=String(state.settings.webhookUrl||'').trim();
+  if(!url)throw new Error('No webhook URL saved');
+  let query='action=check&t='+Date.now();
+  if(job.type==='lead'){
+    query+='&ids='+encodeURIComponent(job.data.id)+'&expect='+encodeURIComponent(job.data.updatedAt||'');
+  }else if(job.type==='habit'){
+    query+='&dates='+encodeURIComponent(job.data.date)+'&expect='+encodeURIComponent(job.data.updatedAt||'');
+  }else if(job.type==='deleteLead'){
+    query+='&deleted='+encodeURIComponent(job.id);
+  }else if(job.type==='batch'){
+    const ids=(job.data.leads||[]).map(l=>l.id).filter(Boolean).slice(0,80).join(',');
+    const dates=(job.data.habits||[]).map(h=>h.date).filter(Boolean).slice(0,80).join(',');
+    if(ids)query+='&ids='+encodeURIComponent(ids);
+    if(dates)query+='&dates='+encodeURIComponent(dates);
+  }
+  const res=await fetch(url+(url.indexOf('?')>=0?'&':'?')+query,{method:'GET',cache:'no-store',redirect:'follow'});
+  if(!res.ok)throw new Error('verification HTTP '+res.status);
+  const text=await res.text();
+  let data;
+  try{data=JSON.parse(text)}catch(e){throw new Error('verification did not return JSON')}
+  if(data&&data.ok===false)throw new Error(data.error||'verification failed');
+  const unconfirmed=[].concat(data.missingIds||[],data.staleIds||[],data.missingDates||[],data.staleDates||[],data.missingDeleted||[]);
+  if(unconfirmed.length)throw new Error('write not confirmed ('+unconfirmed.length+')');
+  return data;
+}
+async function confirmWrite(job){
+  try{
+    return await verifyJob(job);
+  }catch(first){
+    await new Promise(function(r){setTimeout(r,1200)});
+    return await verifyJob(job);
+  }
+}
+function applyServerDeletes(proof){
+  const ids=(proof&&Array.isArray(proof.deletedIds))?proof.deletedIds:[];
+  if(!ids.length)return;
+  let changed=false;
+  ids.forEach(function(id){
+    if(state.leads.some(l=>l.id===id)){state.leads=state.leads.filter(l=>l.id!==id);changed=true}
+    addTombstone(id,new Date().toISOString(),true);
+  });
+  saveTombstones();
+  if(changed){
+    saveLeads();
+    renderAll();
+    toast(ids.length+' lead'+(ids.length===1?'':'s')+' deleted on another device — kept deleted');
+  }
+}
+async function processQueue(){
+  if(syncing)return;
+  if(!hasWebhook()){setSyncBadge('local');return}
+  syncing=true;
+  while(syncQueue.length){
+    const job=syncQueue[0];
+    setSyncBadge('syncing');
+    try{
+      await postToSheet(job);
+      const proof=await confirmWrite(job);
+      applyServerDeletes(proof);
+      syncQueue.shift();
+      state.settings.lastSync=new Date().toISOString();
+      saveSettings();
+      setSyncBadge('synced');
+      renderLastSync();
+    }catch(err){
+      console.warn('Sheet sync failed or unconfirmed',err);
+      setSyncBadge('error',/confirm/i.test(String(err&&err.message))?'unconfirmed':syncQueue.length+' pending');
+      break;
+    }
+  }
+  syncing=false;
+  if(syncQueue.length&&navigator.onLine){clearTimeout(retryTimer);retryTimer=setTimeout(processQueue,15000)}
+}
+
+function openModal(id){const m=document.getElementById(id);if(!m)return;m.classList.add('open');m.removeAttribute('aria-hidden');document.body.classList.add('overflow-hidden')}
+function closeModal(id){const m=document.getElementById(id);if(!m)return;m.classList.remove('open');document.body.classList.remove('overflow-hidden')}
+function closeTopModal(){const open=$$('.modal.open');if(open.length)closeModal(open[open.length-1].id)}
+function getHabit(date){return state.habits[date]||{checked:{},calls:0,updatedAt:''}}
+function ensureHabit(date){const k=date||currentDayKey;if(!state.habits[k])state.habits[k]={checked:{},calls:0,updatedAt:new Date().toISOString()};return state.habits[k]}
+function habitPoints(rec){if(!rec||!rec.checked)return 0;return HABITS.reduce((s,h)=>s+(rec.checked[h.id]?h.pts:0),0)}
+function habitPayload(date){const rec=state.habits[date];if(!rec)return null;return {date:date,points:habitPoints(rec),target:TARGET,calls:Number(rec.calls)||0,checked:Object.assign({},rec.checked),updatedAt:rec.updatedAt||new Date().toISOString()}}
+function allHabitPayloads(){return Object.keys(state.habits).sort().map(habitPayload).filter(Boolean)}
+function syncHabit(date){const p=habitPayload(date);if(p)enqueue({type:'habit',data:p})}
+function commitHabit(){const rec=ensureHabit();rec.updatedAt=new Date().toISOString();saveHabits();renderDaily();syncHabit(currentDayKey)}
+function toggleHabit(id){const rec=ensureHabit();rec.checked[id]=!rec.checked[id];commitHabit()}
+function addCall(){const rec=ensureHabit();if((Number(rec.calls)||0)>=10)return;rec.calls=(Number(rec.calls)||0)+1;if(rec.calls>=10)rec.checked.calls=true;commitHabit();if(rec.calls===10)toast('10 calls logged — +15 pts')}
+function toggleDaily(){state.ui.dailyCollapsed=!state.ui.dailyCollapsed;saveUi();renderDaily()}
+
+function habitRowHtml(h,rec){
+  const on=!!rec.checked[h.id];
+  const calls=Number(rec.calls)||0;
+  const isCalls=!!h.counter;
+  const counter=isCalls
+    ? '<button type="button" data-call="1" class="btn btn-soft flex-none px-2" style="min-width:46px" aria-label="Log one call"'+(calls>=10?' disabled':'')+'>'+(calls>=10?'✓':'+1')+'</button>'
+    : '';
+  return '<div class="habit-row '+(on?'is-on':'')+'">'+
+    '<button type="button" data-habit="'+h.id+'" role="checkbox" aria-checked="'+on+'" class="flex min-h-[44px] flex-1 items-center gap-2.5 rounded-lg px-1 text-left">'+
+      '<span class="habit-box '+(on?'is-on':'')+'"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5"/></svg></span>'+
+      '<span class="min-w-0 flex-1"><span class="block truncate text-[12.5px] font-semibold '+(on?'text-white':'text-slate-200')+'">'+h.label+'</span>'+
+      '<span class="block text-[10px] '+(on?'text-brand-300/80':'text-slate-500')+'">'+(isCalls?calls+' / 10 calls logged':h.sub)+'</span></span>'+
+    '</button>'+counter+
+    '<span class="flex-none rounded-lg px-1.5 py-1 text-[10px] font-extrabold '+(on?'bg-brand-500/15 text-brand-300':'bg-line/60 text-slate-400')+'">+'+h.pts+'</span>'+
+  '</div>';
+}
+
+function lastSevenDays(){
+  const out=[];
+  for(let i=6;i>=0;i--){
+    const d=dubaiMidnightInstant(i);
+    const k=dayKey(d);
+    out.push({key:k,date:d,dow:dubaiParts(d).dow,pts:habitPoints(state.habits[k])});
+  }
+  return out;
+}
+function streakCount(){
+  let streak=0;
+  const todayPts=habitPoints(state.habits[dayKey()]);
+  const startOffset=todayPts>=TARGET?0:1;
+  for(let i=startOffset;i<400;i++){
+    const rec=state.habits[dayKey(dubaiMidnightInstant(i))];
+    if(rec&&habitPoints(rec)>=TARGET)streak++;
+    else break;
+  }
+  return streak;
+}
+function renderStreak(){
+  const days=lastSevenDays();
+  const host=$('#streakBars');if(!host)return;
+  host.innerHTML=days.map(function(x){
+    const h=Math.max(6,Math.round(x.pts/TARGET*100));
+    const cls=x.pts>=TARGET?'is-done':x.pts>0?'is-some':'';
+    const today=x.key===currentDayKey;
+    return '<div class="flex w-[22px] flex-col items-center gap-1" title="'+x.key+': '+x.pts+'/50 pts">'+
+      '<div class="streak-track"><div class="streak-fill '+cls+'" style="height:'+h+'%"></div></div>'+
+      '<span class="text-[8.5px] font-bold uppercase '+(today?'text-brand-300':'text-slate-500')+'">'+['S','M','T','W','T','F','S'][x.dow]+'</span></div>';
+  }).join('');
+  const s=streakCount();
+  const label=$('#streakText');
+  if(label)label.textContent=s>0?'🔥 '+s+'-day streak':'🔥 Start a streak';
+}
+function renderDaily(){
+  const rec=getHabit(currentDayKey);
+  const pts=habitPoints(rec);
+  const pct=clamp(Math.round(pts/TARGET*100),0,100);
+  $('#dailyScore').textContent=String(pts);
+  const bar=$('#dailyBar');
+  bar.style.width=pct+'%';
+  bar.className='h-full rounded-full transition-all duration-500 '+(pts>=TARGET?'bg-gradient-to-r from-brand-400 to-lime-300':pts>=25?'bg-gradient-to-r from-sky-400 to-brand-400':'bg-gradient-to-r from-sky-500 to-sky-400');
+  $('#dailyTargetBadge').classList.toggle('hidden',pts<TARGET);
+  $('#habitList').innerHTML=HABITS.map(h=>habitRowHtml(h,rec)).join('');
+  const collapsed=!!state.ui.dailyCollapsed;
+  $('#dailyBody').classList.toggle('hidden',collapsed);
+  $('#dailyToggle').setAttribute('aria-expanded',String(!collapsed));
+  const chev=$('#dailyChevron');if(chev)chev.style.transform=collapsed?'rotate(180deg)':'rotate(0deg)';
+  renderStreak();
+}
+function checkDayRollover(){
+  const k=dayKey();
+  if(k===currentDayKey)return;
+  currentDayKey=k;
+  ensureHabit(currentDayKey);
+  saveHabits();
+  renderDaily();
+  renderLeads();
+  syncHabit(currentDayKey);
+  toast('New day — today’s score starts at zero');
+}
+const STAGE_CLASS={'Hot (Ready Now)':'pill-hot','Warm (1-3 Months)':'pill-warm','Long-Term / Nurture':'pill-nurture','Closed':'pill-closed'};
+const STAGE_SHORT={'Hot (Ready Now)':'Hot','Warm (1-3 Months)':'Warm','Long-Term / Nurture':'Nurture','Closed':'Closed'};
+
+function sampleLeads(){
+  const now=new Date();
+  function isoAt(daysAgo,hh,mm){return new Date(now.getFullYear(),now.getMonth(),now.getDate()-daysAgo,hh,mm,0,0).toISOString()}
+  function followAt(daysAhead,hh,mm){return toLocalInput(new Date(now.getFullYear(),now.getMonth(),now.getDate()+daysAhead,hh,mm,0,0))}
+  return [
+    {id:'sample-aarav',name:'Aarav Mehta',phone:'+971 55 418 2290',stage:STAGES[0],strategy:STRATEGIES[1],budget:1850000,areas:'JVC, Dubai Sports City',followUp:followAt(1,11,0),nextAction:'Send 3 JVC yield comps + service charge breakdown',notes:[{at:isoAt(2,17,20),text:'Met at the Danube launch. Wants net yield above 6.5% and a ready unit by Q1.'},{at:isoAt(1,9,40),text:'Prefers JVC over Arjan — chiller-free buildings only. Mortgage pre-approval in progress with ENBD.'}],createdAt:isoAt(6,10,0),updatedAt:isoAt(1,9,40),sample:true},
+    {id:'sample-elena',name:'Elena Petrova',phone:'+971 50 772 3184',stage:STAGES[1],strategy:STRATEGIES[0],budget:2600000,areas:'Business Bay, Dubai Marina',followUp:followAt(-1,16,30),nextAction:'Share Business Bay off-plan flip analysis + payment plan',notes:[{at:isoAt(4,12,10),text:'Relocating from Moscow in January. Wants a 2BR with a 2-year post-handover plan.'},{at:isoAt(2,18,5),text:'Asked for canal-view floor plans. Budget can stretch to 2.8M for a branded tower.'}],createdAt:isoAt(9,15,0),updatedAt:isoAt(2,18,5),sample:true}
+  ];
+}
+
+function leadById(id){return state.leads.find(l=>l.id===id)}
+function sortedLeads(){
+  return state.leads.slice().sort(function(a,b){
+    const ac=a.stage==='Closed'?1:0,bc=b.stage==='Closed'?1:0;
+    if(ac!==bc)return ac-bc;
+    const at=toDate(a.followUp),bt=toDate(b.followUp);
+    const av=at?at.getTime():Infinity,bv=bt?bt.getTime():Infinity;
+    if(av!==bv)return av-bv;
+    return String(b.updatedAt||'').localeCompare(String(a.updatedAt||''));
+  });
+}
+function filteredLeads(){
+  const f=state.ui.filter,q=String(state.ui.search||'').trim().toLowerCase();
+  return sortedLeads().filter(function(l){
+    if(f==='due'){const k=urgency(l).key;if(k!=='overdue'&&k!=='today')return false}
+    if(f==='hot'&&l.stage!==STAGES[0])return false;
+    if(f==='nurture'&&l.stage!==STAGES[2])return false;
+    if(!q)return true;
+    const notes=(l.notes||[]).map(n=>n.text).join(' ');
+    const hay=[l.name,l.phone,l.areas,l.nextAction,l.strategy,l.stage,String(l.budget||''),notes].join(' ').toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+}
+
+function leadCard(lead){
+  const u=urgency(lead);
+  const notes=(lead.notes||[]).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  const latest=notes[notes.length-1];
+  const open=expandedNotes.has(lead.id);
+  const digits=digitsOnly(lead.phone);
+  const waHref=digits?'https://wa.me/'+digits+'?text='+encodeURIComponent(waMessage(lead)):'';
+  const waBtn=waHref
+    ?'<a class="btn btn-wa" href="'+waHref+'" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp '+esc(lead.name)+'">'+ICON.wa+'WhatsApp</a>'
+    :'<button type="button" data-act="nophone" data-id="'+lead.id+'" class="btn btn-soft opacity-60">'+ICON.wa+'WhatsApp</button>';
+  const callBtn=digits
+    ?'<a class="btn btn-call" href="tel:+'+digits+'" aria-label="Call '+esc(lead.name)+'">'+ICON.phone+'Call</a>'
+    :'<button type="button" data-act="nophone" data-id="'+lead.id+'" class="btn btn-soft opacity-60">'+ICON.phone+'Call</button>';
+  const noteBlock=latest?('<div class="mt-2 rounded-xl border border-line/60 bg-ink/30 px-2.5 py-2"><div class="flex items-start gap-1.5"><span class="mt-0.5 flex-none text-slate-500">'+ICON.note+'</span><div class="min-w-0 flex-1">'+
+    (open
+      ?notes.map(n=>'<p class="mb-1.5 text-[11.5px] leading-snug text-slate-300"><span class="mr-1 text-[9px] font-bold uppercase tracking-wide text-slate-500">'+esc(fmtNoteTime(n.at))+'</span>'+esc(n.text)+'</p>').join('')
+      :'<p class="clamp-2 text-[11.5px] leading-snug text-slate-300">'+esc(latest.text)+'</p>')+
+    '<div class="mt-1 flex items-center justify-between gap-2">'+
+      '<span class="text-[9.5px] text-slate-500">'+(open?'oldest → newest':'Latest · '+esc(fmtNoteTime(latest.at)))+'</span>'+
+      (notes.length>1?'<button type="button" data-act="notes" data-id="'+lead.id+'" class="text-[9.5px] font-bold uppercase tracking-wide text-brand-300">'+(open?'Hide':'All '+notes.length+' notes')+'</button>':'')+
+    '</div></div></div></div>'):'';
+  return '<article class="relative overflow-hidden rounded-2xl border bg-panel/95 shadow-[0_16px_36px_-30px_#000] '+u.card+'">'+
+    '<span class="absolute inset-y-0 left-0 w-[3px] '+u.bar+'"></span>'+
+    '<div class="p-3.5 pl-4">'+
+      '<div class="flex items-start justify-between gap-3">'+
+        '<div class="min-w-0">'+
+          '<div class="flex items-center gap-1.5"><h3 class="truncate text-[15px] font-bold text-white">'+esc(lead.name)+'</h3>'+(lead.sample?'<span class="pill pill-neutral flex-none">Sample</span>':'')+'</div>'+
+          '<p class="mt-0.5 truncate text-[11px] text-slate-400"><span class="font-mono">'+esc(prettyPhone(lead.phone)||'No phone')+'</span> <span class="text-slate-600">·</span> '+esc(lead.areas||'No area set')+'</p>'+
+        '</div>'+
+        '<div class="flex-none text-right"><p class="text-[13px] font-bold text-white">'+esc(fmtBudget(lead.budget))+'</p><p class="text-[9px] uppercase tracking-wide text-slate-500">Budget</p></div>'+
+      '</div>'+
+      '<div class="mt-2 flex flex-wrap gap-1.5"><span class="pill '+(STAGE_CLASS[lead.stage]||'pill-neutral')+'">'+esc(STAGE_SHORT[lead.stage]||lead.stage||'—')+'</span><span class="pill">'+esc(lead.strategy||'—')+'</span><span class="pill '+u.pill+'">'+esc(u.label)+'</span></div>'+
+      '<div class="mt-2.5 flex items-start gap-2 rounded-xl border border-line/70 bg-ink/40 px-2.5 py-2"><span class="mt-0.5 flex-none '+u.icon+'">'+ICON.clock+'</span><div class="min-w-0 flex-1"><p class="text-[10.5px] font-bold uppercase tracking-wide '+u.text+'">'+esc(u.when)+'</p><p class="mt-0.5 text-[11.5px] leading-snug text-slate-300">'+esc(lead.nextAction||'No next action set')+'</p></div></div>'+
+      noteBlock+
+      '<div class="mt-2.5 grid grid-cols-3 gap-1.5">'+waBtn+callBtn+'<a class="btn btn-cal" href="'+esc(gcalLink(lead))+'" target="_blank" rel="noopener noreferrer">'+ICON.cal+'Calendar</a></div>'+
+      '<div class="no-scrollbar mt-2 flex items-center gap-1.5 overflow-x-auto"><span class="flex-none pr-0.5 text-[9px] font-bold uppercase tracking-wide text-slate-500">Reschedule</span>'+
+        '<button type="button" data-act="resched" data-mode="3d" data-id="'+lead.id+'" class="chip">+3 Days</button>'+
+        '<button type="button" data-act="resched" data-mode="1w" data-id="'+lead.id+'" class="chip">+1 Week</button>'+
+        '<button type="button" data-act="resched" data-mode="month" data-id="'+lead.id+'" class="chip">Next Month</button>'+
+        '<button type="button" data-act="resched" data-mode="jan5" data-id="'+lead.id+'" class="chip">Jan 5</button>'+
+      '</div>'+
+      '<div class="mt-1.5 grid grid-cols-2 gap-1.5">'+
+        '<button type="button" data-act="draft" data-id="'+lead.id+'" class="btn btn-soft">'+ICON.send+'Draft</button>'+
+        '<button type="button" data-act="remark" data-id="'+lead.id+'" class="btn btn-soft">'+ICON.note+'Log note</button>'+
+        '<button type="button" data-act="coach" data-id="'+lead.id+'" class="btn btn-soft">'+ICON.spark+'AI Prompt</button>'+
+        '<button type="button" data-act="edit" data-id="'+lead.id+'" class="btn btn-soft">Edit</button>'+
+      '</div>'+
+    '</div></article>';
+}
+
+function renderLeads(){
+  const all=sortedLeads();
+  const visible=filteredLeads();
+  const view=state.ui.view||'cards';
+  document.body.dataset.view=view;
+  const shell=$('.shell');
+  if(shell){
+    shell.classList.toggle('max-w-3xl',view!=='board');
+    shell.classList.toggle('max-w-6xl',view==='board');
+  }
+  $$('#viewToggle [data-view]').forEach(function(b){
+    const on=b.dataset.view===view;
+    b.classList.toggle('is-active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  $('#cardsWrap').classList.toggle('hidden',view!=='cards');
+  $('#listWrap').classList.toggle('hidden',view!=='list');
+  $('#kanbanWrap').classList.toggle('hidden',view!=='board'||visible.length===0);
+  if(view==='cards')$('#leadList').innerHTML=visible.map(leadCard).join('');
+  if(view==='list')renderCompactList(visible);
+  if(view==='board')renderKanban(visible);
+  const counts={all:all.length,due:all.filter(l=>{const k=urgency(l).key;return k==='overdue'||k==='today'}).length,hot:all.filter(l=>l.stage===STAGES[0]).length,nurture:all.filter(l=>l.stage===STAGES[2]).length};
+  Object.keys(counts).forEach(function(k){const el=document.querySelector('[data-count="'+k+'"]');if(el)el.textContent=String(counts[k])});
+  $$('#filterTabs [data-filter]').forEach(function(b){b.classList.toggle('tab-active',b.dataset.filter===state.ui.filter)});
+  const samples=all.filter(l=>l.sample).length;
+  $$('.js-clear-samples').forEach(function(b){b.classList.toggle('hidden',samples===0)});
+  $('#pipelineMeta').textContent=all.length?(all.length+' lead'+(all.length===1?'':'s')+' · '+counts.hot+' hot · '+counts.due+' need action'):'No leads yet';
+  $('#emptyState').classList.toggle('hidden',visible.length>0);
+  if(!visible.length)$('#emptyStateText').textContent=all.length?'No leads match this filter or search.':'Add your first Dubai client to start the pipeline.';
+  $('#dueText').textContent=all.length?(counts.due?(counts.due+' follow-up'+(counts.due===1?'':'s')+' need action'):'All follow-ups clear'):'No leads yet';
+  const clear=$('#clearSearch');if(clear)clear.classList.toggle('hidden',!state.ui.search);
+  renderAutoStrip();
+}
+function waMessage(lead){
+  const tpl=state.settings.greeting||DEFAULT_GREETING;
+  return tpl.replace(/\{full_name\}/gi,lead.name||'')
+    .replace(/\{name\}/gi,(lead.name||'there').split(' ')[0])
+    .replace(/\{area\}/gi,lead.areas||'Dubai')
+    .replace(/\{budget\}/gi,fmtBudget(lead.budget))
+    .replace(/\{action\}/gi,lead.nextAction||'your property search')
+    .replace(/\{stage\}/gi,lead.stage||'');
+}
+function gcalLink(lead){
+  const start=toDate(lead.followUp)||new Date(Date.now()+36e5);
+  const end=new Date(start.getTime()+30*6e4);
+  const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const recent=(lead.notes||[]).slice(-2).map(n=>fmtDateTime(n.at)+': '+n.text).join('\n');
+  const details=[
+    'Client: '+lead.name,
+    'Phone: '+(prettyPhone(lead.phone)||'—'),
+    'Stage: '+lead.stage,
+    'Strategy: '+lead.strategy,
+    'Budget: '+fmtBudget(lead.budget)+(lead.budget?' · AED '+Number(lead.budget).toLocaleString('en-US'):''),
+    'Areas: '+(lead.areas||'—'),
+    'Next action: '+(lead.nextAction||'—'),
+    recent?'Recent notes:\n'+recent:''
+  ].filter(Boolean).join('\n').slice(0,1500);
+  const params=new URLSearchParams({
+    action:'TEMPLATE',
+    text:'Follow-up: '+lead.name+(lead.nextAction?' - '+lead.nextAction:''),
+    dates:z(start)+'/'+z(end),
+    details:details,
+    location:lead.areas||'Dubai',
+    ctz:'Asia/Dubai'
+  });
+  return 'https://calendar.google.com/calendar/render?'+params.toString();
+}
+function coachPrompt(lead){
+  const notes=(lead.notes||[]).map(n=>'- '+fmtDateTime(n.at)+': '+n.text).join('\n')||'- No notes yet';
+  return [
+    'You are my senior Dubai real estate investment coach and negotiation strategist.',
+    'Analyse this client and help me close. Be specific to the Dubai market: DLD fees, service charges, payment plans, rental yields, golden-visa thresholds.',
+    '',
+    'CLIENT PROFILE',
+    'Name: '+lead.name,
+    'Phone: '+(prettyPhone(lead.phone)||'—'),
+    'Stage: '+lead.stage,
+    'Strategy: '+lead.strategy,
+    'Budget: '+(lead.budget?'AED '+Number(lead.budget).toLocaleString('en-US'):'—'),
+    'Preferred areas: '+(lead.areas||'—'),
+    'Next follow-up: '+(lead.followUp?fmtDateTime(lead.followUp):'—'),
+    'Next action: '+(lead.nextAction||'—'),
+    '',
+    'REMARK LOG (oldest → newest)',
+    notes,
+    '',
+    'WHAT I NEED FROM YOU',
+    '1. Deal quality: motivation, budget vs area reality, likely objections.',
+    '2. Three sharp discovery questions for the next call.',
+    '3. The single strongest angle to pitch (yield, capital growth, payment plan, urgency).',
+    '4. A WhatsApp follow-up message under 60 words, Dubai-agent tone, no emoji spam.',
+    '5. Exact next 3 actions with timing — and what would make me disqualify this lead.'
+  ].join('\n');
+}
+/* ---------------- tailored, ready-to-send drafts ---------------- */
+const DRAFT_VARIANTS=[['friendly','Friendly'],['value','Value add'],['direct','Direct'],['short','Short']];
+let draftLeadId=null,draftVariant='friendly';
+
+function draftFlags(lead){
+  const notes=(lead.notes||[]).map(n=>String(n.text||'')).join(' ');
+  const text=(notes+' '+(lead.areas||'')+' '+(lead.nextAction||'')+' '+(lead.strategy||'')).toLowerCase();
+  const m=text.match(/\b(studio|[1-9])\s*-?\s*(?:br|bed|bedroom)\b/);
+  return {
+    beds:m?m[1]:'',
+    ready:/ready unit|ready property|ready now|move.?in|ready by/.test(text),
+    offplan:/off.?plan|under construction|launch|handover/.test(text),
+    payment:/payment plan|post.?handover|instal|60\/40|70\/30/.test(text),
+    yield:/yield|roi|rental return|rent out|rental income/.test(text),
+    flip:/flip|resale|capital|appreciat|exit/.test(text),
+    endUser:/family|school|live in|self.?use|kids/.test(text),
+    distress:/distress|motivated|urgent|bank sale|below market/.test(text)
+  };
+}
+function draftAngle(lead,f,area){
+  const s=String(lead.strategy||'');
+  if(f.yield||s.indexOf('Yield')>=0)return 'I can send the net-yield maths after service charges, not just the brochure number.';
+  if(f.flip||s.indexOf('Appreciation')>=0)return 'One option is still at launch pricing while resale next door asks more — worth a look before handover.';
+  if(f.distress||s.indexOf('Distressed')>=0)return 'I am tracking a seller in '+area+' priced under market and motivated to close quickly.';
+  if(f.endUser||s.indexOf('End-User')>=0)return 'I can filter for chiller-free buildings in '+area+' with handover inside your timeline.';
+  return 'I have a few '+area+' options inside your budget, compared on price per sqft, service charge and exit.';
+}
+function buildDraft(lead,variant){
+  if(!lead)return '';
+  const f=draftFlags(lead);
+  const first=String(lead.name||'there').trim().split(/\s+/)[0];
+  const area=String(lead.areas||'').split(',')[0].trim()||'Dubai';
+  const quiet=daysSinceContact(lead);
+  const stage=String(lead.stage||'');
+  let profile=f.beds?(f.beds==='studio'?'studio':f.beds+'-bed'):'';
+  if(f.ready)profile=profile?profile+', ready':'ready';
+  else if(f.offplan)profile=profile?profile+', off-plan':'off-plan';
+  const angle=draftAngle(lead,f,area);
+  let body='';
+  if(variant==='short'){
+    body='Hi '+first+' — still looking in '+area+(profile?' for a '+profile:'')+'? I have two options that fit. Want them?';
+  }else if(variant==='direct'){
+    body='Hi '+first+', following up on your '+area+' search. '+(stage.indexOf('Nurture')>=0?'Are you still planning to buy this year?':'Are you still looking to move this quarter?')+' If yes I will book two viewings for you this week. If timing has moved, tell me when to check back and I will stop chasing until then.';
+  }else{
+    let open;
+    if(quiet>=21)open='Hi '+first+', it has been a few weeks so I will keep this short.';
+    else if(quiet>=8)open='Hi '+first+', quick one on your '+area+' search.';
+    else open='Hi '+first+', following up on your '+area+' search'+(profile?' for a '+profile:'')+'.';
+    body=open+' '+angle+(f.payment?' There is a post-handover plan on one of them as well.':'')+' '+
+      (variant==='value'
+        ?'I can send the comparison as a one-page summary — should I?'
+        :'Want me to send the details here, or shall we do a quick 10-minute call tomorrow?');
+  }
+  const out=body.replace(/\s+/g,' ').trim();
+  return out.length>640?out.slice(0,637)+'…':out;
+}
+function draftMeta(lead){
+  const when=lead.followUp?fmtDateTime(lead.followUp):'No follow-up date';
+  const lc=lastContact(lead);
+  return when+(lc?' · last touch '+(daysSinceContact(lead)===0?'today':daysSinceContact(lead)+'d ago'):' · no touch logged yet');
+}
+function renderDraftVariants(){
+  $('#draftVariants').innerHTML=DRAFT_VARIANTS.map(v=>'<button type="button" data-draft-variant="'+v[0]+'" class="chip'+(v[0]===draftVariant?' tab-active':'')+'">'+v[1]+'</button>').join('');
+}
+function syncDraftWa(){
+  const lead=leadById(draftLeadId),a=$('#draftWa');
+  if(!lead||!a)return;
+  const digits=digitsOnly(lead.phone);
+  if(!digits){a.classList.add('pointer-events-none','opacity-50');a.removeAttribute('href');return}
+  a.classList.remove('pointer-events-none','opacity-50');
+  a.href='https://wa.me/'+digits+'?text='+encodeURIComponent($('#draftText').value||'');
+}
+function openDraftModal(id,variant){
+  const lead=leadById(id);if(!lead)return;
+  draftLeadId=id;
+  draftVariant=variant||'friendly';
+  $('#draftTitle').textContent='Ready to send';
+  $('#draftMeta').textContent=lead.name+' · '+draftMeta(lead);
+  renderDraftVariants();
+  $('#draftText').value=buildDraft(lead,draftVariant);
+  syncDraftWa();
+  openModal('draftModal');
+}
+function nextTouchDate(lead){
+  if(!lead||lead.stage==='Closed')return '';
+  const days=CADENCE_DAYS[lead.stage]||7;
+  const d=new Date();
+  d.setDate(d.getDate()+days);
+  d.setHours(10,0,0,0);
+  const dow=dubaiParts(d).dow; /* 5=Fri, 6=Sat — Dubai weekend */
+  if(dow===5)d.setDate(d.getDate()+2);
+  else if(dow===6)d.setDate(d.getDate()+1);
+  return toLocalInput(d);
+}
+function markDraftSent(){
+  const lead=leadById(draftLeadId);if(!lead)return;
+  const text=String($('#draftText').value||'').trim();
+  if(!text){toast('Write the message first','warn');return}
+  const stamp=new Date().toISOString();
+  lead.notes=(lead.notes||[]).concat([{at:stamp,text:'Sent via WhatsApp: '+text.slice(0,280)}]);
+  const next=nextTouchDate(lead);
+  lead.followUp=next;
+  lead.updatedAt=stamp;
+  saveLeads();
+  closeModal('draftModal');
+  renderLeads();
+  syncLead(lead);
+  toast(next?'Sent ✓ logged · next touch '+fmtDateTime(next):'Sent ✓ logged · lead closed');
+}
+
+/* ---------------- Telegram reminders ---------------- */
+function tgCfg(){
+  if(!state.settings.tg)state.settings.tg={token:'',chat:'',on:false,hour:7,from:9,to:21};
+  return state.settings.tg;
+}
+function renderTgFields(){
+  const t=tgCfg();
+  if($('#tg_token'))$('#tg_token').value=t.token||'';
+  if($('#tg_chat'))$('#tg_chat').value=t.chat||'';
+  if($('#tg_on'))$('#tg_on').checked=!!t.on;
+  if($('#tg_hour'))$('#tg_hour').value=String(t.hour==null?7:t.hour);
+  if($('#tg_from'))$('#tg_from').value=String(t.from==null?9:t.from);
+  if($('#tg_to'))$('#tg_to').value=String(t.to==null?21:t.to);
+  renderTgState();
+}
+function readTgForm(){
+  return {token:String($('#tg_token').value||'').trim(),chat:String($('#tg_chat').value||'').trim(),on:$('#tg_on').checked,hour:clamp(Number($('#tg_hour').value)||0,0,23),from:clamp(Number($('#tg_from').value)||0,0,23),to:clamp(Number($('#tg_to').value)||0,0,23)};
+}
+function renderTgState(status){
+  const t=tgCfg(),pill=$('#tgState');
+  if(!pill)return;
+  const chat=(status&&status.chatId)||t.chat;
+  const on=status?!!status.enabled:!!t.on;
+  const live=!!(t.token&&chat&&on);
+  pill.textContent=live?'Live':(t.token&&chat?'Paused':'Off');
+  pill.className='pill '+(live?'pill-upcoming':(t.token?'pill-warm':'pill-neutral'));
+  const line=$('#tgStatus');
+  if(line)line.textContent=chat?('Chat '+chat+(live?' · nudges '+String(t.from).padStart(2,'0')+':00–'+String(t.to).padStart(2,'0')+':00 Dubai':' · reminders paused')):'Not linked yet — paste the token, save, send /start to your bot, then tap Detect.';
+}
+function tgEndpoint(action,extra){
+  const base=String(state.settings.webhookUrl||'').trim();
+  if(!base){toast('Add your Apps Script Web App URL in Settings first','warn');return ''}
+  const q=new URLSearchParams(Object.assign({action:action,t:Date.now()},extra||{}));
+  return base+(base.indexOf('?')>=0?'&':'?')+q.toString();
+}
+async function tgCall(action,extra,btn){
+  const url=tgEndpoint(action,extra);
+  if(!url)return null;
+  const old=btn?btn.innerHTML:'';
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>'}
+  try{
+    const res=await fetch(url,{method:'GET',redirect:'follow',cache:'no-store'});
+    const data=JSON.parse(await res.text());
+    if(!data||data.ok===false)throw new Error((data&&data.error)||'Telegram is not configured');
+    return data;
+  }catch(err){
+    console.warn('Telegram call failed',err);
+    toast(err.message,'error');
+    return null;
+  }finally{
+    if(btn){btn.disabled=false;btn.innerHTML=old}
+  }
+}
+async function saveTelegram(){
+  const t=readTgForm();
+  state.settings.tg=t;
+  saveSettings();
+  renderTgState();
+  const data=await tgCall('tgSave',{token:t.token,chat:t.chat,on:t.on?'1':'0',hour:t.hour,from:t.from,to:t.to},$('#tgSaveBtn'));
+  if(!data)return;
+  toast(data.note||'Telegram saved');
+  renderTgState(data.status);
+}
+async function detectTelegramChat(){
+  const t=readTgForm();
+  if(!t.token){toast('Paste the bot token first','warn');return}
+  const data=await tgCall('tgDetect',{token:t.token},$('#tgDetectBtn'));
+  if(!data)return;
+  const next=Object.assign({},t,{chat:String(data.chat||''),on:true});
+  state.settings.tg=next;
+  $('#tg_chat').value=next.chat;
+  $('#tg_on').checked=true;
+  saveSettings();
+  renderTgState();
+  toast('Linked to '+((data.name&&data.name!=='saved chat')?data.name:next.chat));
+  tgCall('tgSave',{token:next.token,chat:next.chat,on:'1',hour:next.hour,from:next.from,to:next.to},null);
+}
+async function testTelegram(){
+  const t=readTgForm();
+  if(!t.token){toast('Paste the bot token first','warn');return}
+  const data=await tgCall('tgTest',{token:t.token,chat:t.chat},$('#tgTestBtn'));
+  if(data)toast('Test message sent — check Telegram');
+}
+
+function defaultFollowUp(){const d=new Date();d.setDate(d.getDate()+1);d.setHours(10,0,0,0);return toLocalInput(d)}
+
+function quickReschedule(id,mode){
+  const lead=leadById(id);if(!lead)return;
+  const base=toDate(lead.followUp);
+  const now=new Date();
+  const hh=base?base.getHours():10,mm=base?base.getMinutes():0;
+  const anchor=base&&base>now?base:now;
+  let d=new Date(anchor.getFullYear(),anchor.getMonth(),anchor.getDate(),hh,mm,0,0);
+  if(mode==='3d')d.setDate(d.getDate()+3);
+  else if(mode==='1w')d.setDate(d.getDate()+7);
+  else if(mode==='month')d.setMonth(d.getMonth()+1);
+  else if(mode==='jan5'){
+    const y=now.getFullYear();
+    let cand=new Date(y,0,5,hh,mm,0,0);
+    if(cand.getTime()<startOfToday().getTime())cand=new Date(y+1,0,5,hh,mm,0,0);
+    d=cand;
+  }
+  const stamp=new Date().toISOString();
+  lead.followUp=toLocalInput(d);
+  lead.notes=(lead.notes||[]).concat([{at:stamp,text:'Follow-up completed & rescheduled → '+fmtDateTime(d)}]);
+  lead.updatedAt=stamp;
+  saveLeads();renderLeads();syncLead(lead);
+  toast('Rescheduled to '+fmtDateTime(d));
+}
+
+async function onLeadAction(e){
+  const el=e.target.closest('[data-act]');
+  if(!el)return;
+  const act=el.dataset.act,id=el.dataset.id;
+  if(act==='nophone'){toast('Add a phone number to this lead first','warn');return}
+  const lead=id?leadById(id):null;
+  if(!lead)return;
+  if(act==='edit')return openLeadModal(id);
+  if(act==='remark')return openRemarkModal(id);
+  if(act==='notes'){if(expandedNotes.has(id))expandedNotes.delete(id);else expandedNotes.add(id);return renderLeads()}
+  if(act==='resched')return quickReschedule(id,el.dataset.mode);
+  if(act==='advance')return advanceStage(id);
+  if(act==='coach'){
+    const ok=await copyText(coachPrompt(lead));
+    toast(ok?'AI call-coach prompt copied — paste into Gemini or Claude':'Copy blocked — long-press the prompt instead',ok?'':'error');
+  }
+  if(act==='draft')return openDraftModal(id,'friendly');
+}
+
+function existingNotesHtml(lead){
+  const notes=(lead.notes||[]).slice().reverse();
+  if(!notes.length)return '';
+  return '<div class="rounded-xl border border-line/70 bg-ink/40 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-slate-500">Remark history ('+notes.length+')</p><div class="mt-1.5 max-h-40 space-y-1.5 overflow-y-auto pr-1">'+
+    notes.map(n=>'<p class="text-[11px] leading-snug text-slate-400"><span class="mr-1 font-semibold text-slate-500">'+esc(fmtDateTime(n.at))+'</span>'+esc(n.text)+'</p>').join('')+
+    '</div></div>';
+}
+function openLeadModal(id,prefill){
+  editingId=id||null;
+  const lead=id?leadById(id):null;
+  const p=prefill||null;
+  $('#leadModalTitle').textContent=lead?'Edit lead':'New lead';
+  $('#f_name').value=lead?lead.name:(p&&p.name?p.name:'');
+  $('#f_phone').value=lead?prettyPhone(lead.phone):(p&&p.phone?prettyPhone(p.phone):'+971');
+  $('#f_stage').value=lead&&STAGES.indexOf(lead.stage)>=0?lead.stage:STAGES[0];
+  $('#f_strategy').value=lead&&STRATEGIES.indexOf(lead.strategy)>=0?lead.strategy:STRATEGIES[0];
+  $('#f_budget').value=lead&&lead.budget?String(lead.budget):(p&&p.budget?String(p.budget):'');
+  $('#f_areas').value=lead?lead.areas:(p&&p.areas?p.areas:'');
+  $('#f_followUp').value=lead&&lead.followUp?String(lead.followUp).slice(0,16):defaultFollowUp();
+  $('#f_action').value=lead?lead.nextAction:'';
+  $('#f_remark').value=(p&&p.remark)?p.remark:'';
+  $('#existingNotes').innerHTML=lead?existingNotesHtml(lead):'';
+  const del=$('#deleteLeadBtn');
+  del.classList.toggle('hidden',!lead);
+  del.textContent='Delete lead';
+  del.removeAttribute('data-armed');
+  openModal('leadModal');
+  if(!lead)setTimeout(()=>$('#f_name').focus(),140);
+}
+function onSaveLead(e){
+  e.preventDefault();
+  const name=$('#f_name').value.trim();
+  if(!name){toast('Client name is required','warn');$('#f_name').focus();return}
+  const now=new Date().toISOString();
+  const existing=editingId?leadById(editingId):null;
+  const lead=existing
+    ?Object.assign({},existing,{notes:(existing.notes||[]).slice()})
+    :{id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),createdAt:now,notes:[]};
+  lead.name=name;
+  lead.phone=normalizePhone($('#f_phone').value);
+  lead.stage=$('#f_stage').value;
+  lead.strategy=$('#f_strategy').value;
+  const budgetRaw=String($('#f_budget').value||'').replace(/[^\d.]/g,'');
+  lead.budget=budgetRaw?Number(budgetRaw):0;
+  lead.areas=$('#f_areas').value.trim();
+  lead.followUp=$('#f_followUp').value?String($('#f_followUp').value).slice(0,16):'';
+  lead.nextAction=$('#f_action').value.trim();
+  lead.updatedAt=now;
+  lead.sample=false;
+  if(!lead.followUp)applyCadence(lead);
+  const remark=$('#f_remark').value.trim();
+  if(remark)lead.notes.push({at:now,text:remark});
+  state.leads=existing?state.leads.map(l=>l.id===lead.id?lead:l):[lead].concat(state.leads);
+  saveLeads();
+  closeModal('leadModal');
+  editingId=null;
+  renderLeads();
+  syncLead(lead);
+  toast(existing?'Lead updated':'Lead added');
+}
+function onDeleteLead(){
+  const id=editingId;
+  if(!id)return;
+  const btn=$('#deleteLeadBtn');
+  if(!btn.getAttribute('data-armed')){
+    btn.setAttribute('data-armed','1');
+    btn.textContent='Tap again to delete permanently';
+    clearTimeout(deleteTimer);
+    deleteTimer=setTimeout(function(){btn.removeAttribute('data-armed');btn.textContent='Delete lead'},4200);
+    return;
+  }
+  clearTimeout(deleteTimer);
+  state.leads=state.leads.filter(l=>l.id!==id);
+  addTombstone(id);
+  saveLeads();
+  closeModal('leadModal');
+  editingId=null;
+  renderLeads();
+  syncDelete(id);
+  toast('Lead deleted');
+}
+function openRemarkModal(id){
+  const lead=leadById(id);if(!lead)return;
+  remarkLeadId=id;
+  $('#remarkLeadName').textContent=lead.name+(lead.areas?' · '+lead.areas:'');
+  $('#remarkText').value='';
+  openModal('remarkModal');
+  setTimeout(()=>$('#remarkText').focus(),140);
+}
+function onSaveRemark(e){
+  e.preventDefault();
+  const lead=remarkLeadId?leadById(remarkLeadId):null;
+  if(!lead){closeModal('remarkModal');return}
+  const text=$('#remarkText').value.trim();
+  if(!text){toast('Type a remark first','warn');return}
+  const now=new Date().toISOString();
+  lead.notes=(lead.notes||[]).concat([{at:now,text:text}]);
+  lead.updatedAt=now;
+  if(!lead.followUp)applyCadence(lead);
+  saveLeads();
+  closeModal('remarkModal');
+  remarkLeadId=null;
+  renderLeads();
+  syncLead(lead);
+  toast('Remark saved & timestamped');
+}
+function renderLastSync(){
+  const el=$('#lastSyncText');if(!el)return;
+  const last=state.settings.lastSync?toDate(state.settings.lastSync):null;
+  el.textContent=last?'Last sync '+fmtDateTime(last):'Never synced';
+}
+function renderSettings(){
+  $('#s_webhook').value=state.settings.webhookUrl||'';
+  $('#s_greeting').value=state.settings.greeting||DEFAULT_GREETING;
+  $('#a_cadence').checked=!!state.auto.cadence;
+  $('#a_lift').checked=!!state.auto.liftOverdue;
+  $('#a_nurture').checked=!!state.auto.nurture;
+  $('#a_pull').checked=!!state.auto.autoPull;
+  $('#a_stale').value=String(state.auto.staleDays||AUTO_DEFAULTS.staleDays);
+  $('#a_nurtureDays').value=String(state.auto.nurtureDays||AUTO_DEFAULTS.nurtureDays);
+  renderTgFields();
+  renderAutomationLog();
+  renderLastSync();
+  $$('.js-clear-samples').forEach(b=>b.classList.toggle('hidden',!state.leads.some(l=>l.sample)));
+}
+function openSettings(){renderSettings();openModal('settingsModal')}
+function onSaveSettings(e){
+  e.preventDefault();
+  const url=$('#s_webhook').value.trim();
+  if(url&&!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/i.test(url)){
+    toast('Heads up: this does not look like an Apps Script /exec URL','warn');
+  }
+  state.auto.cadence=$('#a_cadence').checked;
+  state.auto.liftOverdue=$('#a_lift').checked;
+  state.auto.nurture=$('#a_nurture').checked;
+  state.auto.autoPull=$('#a_pull').checked;
+  state.auto.staleDays=clamp(Number($('#a_stale').value)||AUTO_DEFAULTS.staleDays,1,180);
+  state.auto.nurtureDays=clamp(Number($('#a_nurtureDays').value)||AUTO_DEFAULTS.nurtureDays,1,365);
+  saveAuto();
+  const changed=url!==String(state.settings.webhookUrl||'').trim();
+  state.settings.webhookUrl=url;
+  state.settings.greeting=$('#s_greeting').value.trim()||DEFAULT_GREETING;
+  saveSettings();
+  renderAll();
+  renderSettings();
+  if(!url){setSyncBadge('local');toast('Cloud sync off — saving locally only');return}
+  setSyncBadge('cloud');
+  toast('Settings saved');
+  if(changed)seedCloud();
+}
+function seedCloud(){
+  if(!state.leads.length&&!Object.keys(state.habits).length){setSyncBadge('cloud');return}
+  enqueue({type:'batch',data:{leads:state.leads,habits:allHabitPayloads()}});
+  toast('Pushing this device to your sheet…');
+}
+
+async function pullFromSheet(btn){
+  const url=String(state.settings.webhookUrl||'').trim();
+  if(!url){toast('Add your Apps Script Web App URL in Settings first','warn');return}
+  const label=btn?btn.innerHTML:'';
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Pulling…'}
+  try{
+    const res=await fetch(url+(url.indexOf('?')>=0?'&':'?')+'action=pull&t='+Date.now(),{method:'GET',redirect:'follow',cache:'no-store'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const text=await res.text();
+    let data;
+    try{data=JSON.parse(text)}catch(err){throw new Error('Response was not JSON. Re-deploy the Web App with access “Anyone”.')}
+    if(data&&data.ok===false)throw new Error(data.error||'Sheet returned an error');
+    const result=mergeRemote(data);
+    state.settings.lastPull=new Date().toISOString();
+    saveSettings();
+    renderAll();renderSettings();
+    toast('Pulled '+result.remoteLeads+' leads · '+result.added+' new, '+result.updated+' updated'+(result.blocked||result.pruned?' · '+(result.blocked+result.pruned)+' deleted skipped':''));
+  }catch(err){
+    console.warn('Pull failed',err);
+    toast('Pull failed: '+err.message,'error');
+  }finally{
+    if(btn){btn.disabled=false;btn.innerHTML=label||'Pull / Sync from Sheet'}
+  }
+}
+function cleanChecked(src){
+  const out={};
+  if(src&&typeof src==='object')HABITS.forEach(h=>{if(src[h.id])out[h.id]=true});
+  return out;
+}
+function normalizeRemoteLead(r){
+  const stage=STAGES.find(s=>String(s).toLowerCase()===String(r.stage||'').toLowerCase())||STAGES[0];
+  const strategy=STRATEGIES.find(s=>String(s).toLowerCase()===String(r.strategy||'').toLowerCase())||STRATEGIES[0];
+  return {
+    id:String(r.id||'').trim(),
+    name:String(r.name||'').trim(),
+    phone:String(r.phone||'').trim(),
+    stage:stage,
+    strategy:strategy,
+    budget:Number(String(r.budget||'').replace(/[^\d.]/g,''))||0,
+    areas:String(r.areas||'').trim(),
+    followUp:String(r.followUp||'').replace(' ','T').slice(0,16),
+    nextAction:String(r.nextAction||'').trim(),
+    notes:Array.isArray(r.notes)?r.notes.filter(n=>n&&n.text).map(n=>({at:String(n.at||new Date().toISOString()),text:String(n.text)})):[],
+    createdAt:String(r.createdAt||new Date().toISOString()),
+    updatedAt:String(r.updatedAt||new Date().toISOString()),
+    sample:false
+  };
+}
+function mergeRemote(data){
+  const remoteLeads=Array.isArray(data&&data.leads)?data.leads:[];
+  const remoteHabits=Array.isArray(data&&data.habits)?data.habits:[];
+  const remoteDeleted=Array.isArray(data&&data.deleted)?data.deleted:[];
+  let added=0,updated=0,blocked=0;
+  const pushBack=[];
+  remoteDeleted.forEach(function(d){
+    if(d&&d.id)addTombstone(d.id,d.at||d.deletedAt||new Date().toISOString(),true);
+  });
+  const beforePrune=state.leads.length;
+  state.leads=state.leads.filter(function(l){
+    const t=state.tombstones[l.id];
+    if(!t)return true;
+    return (Date.parse(l.updatedAt||'')||0)>(Date.parse(t)||0);
+  });
+  const pruned=beforePrune-state.leads.length;
+  remoteLeads.forEach(function(r){
+    if(!r||!r.id)return;
+    const clean=normalizeRemoteLead(r);
+    if(!clean.name)return;
+    const tomb=state.tombstones[clean.id];
+    if(tomb&&(Date.parse(tomb)||0)>=(Date.parse(clean.updatedAt||'')||0)){blocked++;return}
+    const cur=leadById(clean.id);
+    if(!cur){state.leads.push(clean);added++;return}
+    const at=Date.parse(cur.updatedAt||'')||0,bt=Date.parse(clean.updatedAt||'')||0;
+    if(bt>at){Object.assign(cur,clean);updated++}
+    else if(at>bt)pushBack.push(cur);
+  });
+  remoteHabits.forEach(function(h){
+    if(!h||!h.date)return;
+    const date=String(h.date).slice(0,10);
+    const cur=state.habits[date];
+    const at=Date.parse((cur&&cur.updatedAt)||'')||0,bt=Date.parse(h.updatedAt||'')||0;
+    if(!cur||bt>=at)state.habits[date]={checked:cleanChecked(h.checked),calls:Number(h.calls)||0,updatedAt:String(h.updatedAt||new Date().toISOString())};
+  });
+  saveTombstones();saveLeads();saveHabits();
+  pushBack.forEach(function(l){syncLead(l)});
+  return {remoteLeads:remoteLeads.length,added:added,updated:updated,blocked:blocked,pruned:pruned};
+}
+
+function exportJson(){
+  const payload={app:'Deal Desk',exportedAt:new Date().toISOString(),leads:state.leads,habits:state.habits,settings:{greeting:state.settings.greeting}};
+  download('deal-desk-backup-'+dayKey()+'.json',JSON.stringify(payload,null,2),'application/json');
+  toast('JSON backup downloaded');
+}
+function exportCsv(){
+  const rows=[['Lead ID','Client Name','Phone','Stage','Strategy','Budget (AED)','Preferred Areas','Next Follow-Up','Next Action','Notes','Latest Note','Created At','Updated At']];
+  sortedLeads().forEach(function(l){
+    const notes=l.notes||[];
+    rows.push([l.id,l.name,prettyPhone(l.phone),l.stage,l.strategy,l.budget||'',l.areas,l.followUp,l.nextAction,notes.length,notes.length?notes[notes.length-1].text:'',l.createdAt,l.updatedAt]);
+  });
+  download('deal-desk-leads-'+dayKey()+'.csv','\ufeff'+toCsv(rows),'text/csv;charset=utf-8');
+  toast('CSV exported');
+}
+function clearSamples(){
+  const ids=state.leads.filter(l=>l.sample).map(l=>l.id);
+  if(!ids.length){toast('No sample leads left');return}
+  const now=new Date().toISOString();
+  state.leads=state.leads.filter(l=>!l.sample);
+  ids.forEach(function(id){addTombstone(id,now,true)});
+  saveTombstones();
+  saveLeads();renderAll();renderSettings();
+  ids.forEach(function(id){syncDelete(id)});
+  toast(ids.length+' sample lead'+(ids.length===1?'':'s')+' removed');
+}
+function resetAll(){
+  if(!window.confirm('Erase all leads, notes and habit history from this browser? Your Google Sheet is not touched.'))return;
+  state.leads=[];
+  state.habits={};
+  state.tombstones={};
+  saveLeads();saveHabits();saveTombstones();
+  renderAll();renderSettings();closeModal('settingsModal');
+  toast('Local data cleared');
+}
+
+/* ---------------------------- automations ---------------------------- */
+const AUTO_DEFAULTS={cadence:true,liftOverdue:false,nurture:false,autoPull:false,staleDays:14,nurtureDays:30};
+state.auto=Object.assign({},AUTO_DEFAULTS,{log:[]});
+function loadAuto(){
+  const a=safeParse(localStorage.getItem('dd.auto.v1'),{});
+  state.auto=Object.assign({},AUTO_DEFAULTS,{log:[]},a&&typeof a==='object'?a:{});
+  if(!Array.isArray(state.auto.log))state.auto.log=[];
+}
+function saveAuto(){try{localStorage.setItem('dd.auto.v1',JSON.stringify(state.auto))}catch(e){}}
+function logAuto(kind,text,leadId){
+  state.auto.log=[{at:new Date().toISOString(),kind:kind,text:text,leadId:leadId||''}].concat(state.auto.log||[]).slice(0,60);
+  saveAuto();
+}
+function autoActionsToday(){const t=dayKey();return (state.auto.log||[]).filter(function(e){const at=toDate(e.at);return !!at&&dayKey(at)===t}).length}
+function lastContact(lead){
+  let t=Date.parse(lead.createdAt||'')||0;
+  (lead.notes||[]).forEach(function(n){const v=Date.parse(n.at||'')||0;if(v>t)t=v});
+  return t;
+}
+function daysSinceContact(lead){const t=lastContact(lead);return t?Math.max(0,Math.floor((Date.now()-t)/864e5)):0}
+function isStale(lead){return lead.stage!=='Closed'&&daysSinceContact(lead)>=Number(state.auto.staleDays||14)}
+const CADENCE_DAYS={'Hot (Ready Now)':2,'Warm (1-3 Months)':7,'Long-Term / Nurture':30};
+function cadenceDate(stage){
+  const days=CADENCE_DAYS[stage]||0;
+  if(!days)return '';
+  const d=new Date();
+  d.setDate(d.getDate()+days);
+  d.setHours(10,0,0,0);
+  return toLocalInput(d);
+}
+function applyCadence(lead){
+  if(!state.auto.cadence||!lead)return false;
+  if(lead.stage==='Closed'){if(lead.followUp){lead.followUp='';return true}return false}
+  if(!lead.followUp){
+    const d=cadenceDate(lead.stage);
+    if(d){lead.followUp=d;logAuto('cadence',lead.name+': cadence follow-up set for '+fmtShort(toDate(d)),lead.id);return true}
+  }
+  return false;
+}
+function runAutomations(silent){
+  const now=new Date();
+  const changed=[];
+  state.leads.forEach(function(lead){
+    if(lead.stage==='Closed'){
+      if(lead.followUp){lead.followUp='';lead.updatedAt=now.toISOString();logAuto('cadence',lead.name+': closed — follow-up cleared',lead.id);changed.push(lead)}
+      return;
+    }
+    const d=toDate(lead.followUp);
+    if(state.auto.liftOverdue&&d&&d<startOfToday()&&lead.autoLiftedOn!==dayKey(now)){
+      const dp=dubaiTodayYMD();
+      const nd=new Date(dp.y,dp.m,dp.d,d.getHours(),d.getMinutes(),0,0);
+      if(nd<now)nd.setHours(now.getHours(),now.getMinutes()+15,0,0);
+      lead.followUp=toLocalInput(nd);
+      lead.autoLiftedOn=dayKey(now);
+      lead.updatedAt=now.toISOString();
+      logAuto('lift',lead.name+': overdue follow-up lifted to today',lead.id);
+      changed.push(lead);
+    }
+    if(state.auto.nurture&&(lead.stage===STAGES[0]||lead.stage===STAGES[1])&&daysSinceContact(lead)>Number(state.auto.nurtureDays||30)){
+      const from=lead.stage;
+      lead.stage=STAGES[2];
+      lead.updatedAt=now.toISOString();
+      logAuto('nurture',lead.name+': quiet for '+daysSinceContact(lead)+'d — '+STAGE_SHORT[from]+' → Nurture',lead.id);
+      changed.push(lead);
+    }
+  });
+  if(changed.length){
+    saveLeads();
+    renderAll();
+    enqueue({type:'batch',data:{leads:changed,habits:[]}});
+    if(!silent)toast(changed.length+' automation'+(changed.length===1?'':'s')+' applied');
+  }
+  renderAutoStrip();
+  renderAutomationLog();
+}
+function renderAutoStrip(){
+  const host=$('#autoStrip');if(!host)return;
+  const all=state.leads;
+  const overdue=all.filter(l=>urgency(l).key==='overdue').length;
+  const due=all.filter(l=>urgency(l).key==='today').length;
+  const stale=all.filter(isStale).length;
+  const acts=autoActionsToday();
+  host.innerHTML='<span class="a-chip" style="border-color:rgba(16,185,129,.35);color:#6ee7b7">⚡ Automations on</span>'+
+    '<button type="button" data-jump="due" class="a-chip">Overdue <b class="text-rose-300">'+overdue+'</b></button>'+
+    '<button type="button" data-jump="due" class="a-chip">Due today <b class="text-amber-300">'+due+'</b></button>'+
+    '<button type="button" data-jump="all" class="a-chip">Stale '+Number(state.auto.staleDays||14)+'d <b class="text-slate-200">'+stale+'</b></button>'+
+    '<span class="a-chip">'+acts+' auto-action'+(acts===1?'':'s')+' today</span>'+
+    (hasWebhook()?'':'<span class="a-chip">Saved locally</span>');
+}
+function renderAutomationLog(){
+  const host=$('#autoLogList');if(!host)return;
+  const log=(state.auto.log||[]).slice(0,8);
+  host.innerHTML=log.length
+    ? log.map(e=>'<p class="flex items-start gap-1.5 text-[10.5px] leading-snug text-slate-400"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-brand-400"></span><span class="min-w-0 flex-1">'+esc(e.text)+'</span><span class="flex-none text-[9px] text-slate-600">'+esc(fmtNoteTime(e.at))+'</span></p>').join('')
+    : '<p class="text-[10.5px] leading-relaxed text-slate-500">No automation actions yet. Cadence, overdue lifting and nurture rules land here.</p>';
+}
+
+/* ------------------------------- views ------------------------------- */
+function setView(v){state.ui.view=v;saveUi();renderLeads()}
+function initials(name){const parts=String(name||'?').trim().split(/\s+/).slice(0,2);const s=parts.map(w=>w.charAt(0)).join('').toUpperCase();return s||'?'}
+function avatarClass(stage){return stage==='Closed'?'av-closed':stage===STAGES[2]?'av-nurture':stage===STAGES[1]?'av-warm':'av-hot'}
+function renderCompactList(leads){
+  const host=$('#compactList');if(!host)return;
+  host.innerHTML=leads.map(function(l){
+    const u=urgency(l);
+    const notes=(l.notes||[]).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+    const last=notes[notes.length-1];
+    const digits=digitsOnly(l.phone);
+    const wa=digits?'https://wa.me/'+digits+'?text='+encodeURIComponent(waMessage(l)):'';
+    const stale=isStale(l);
+    return '<div class="lrow">'+
+      '<button type="button" data-act="edit" data-id="'+l.id+'" class="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2.5 text-left">'+
+        '<span class="av '+avatarClass(l.stage)+'">'+esc(initials(l.name))+'</span>'+
+        '<span class="min-w-0 flex-1">'+
+          '<span class="flex items-center gap-1.5"><span class="truncate text-[13px] font-bold text-white">'+esc(l.name)+'</span>'+
+            '<span class="pill '+(STAGE_CLASS[l.stage]||'pill-neutral')+'">'+esc(STAGE_SHORT[l.stage]||l.stage||'—')+'</span>'+
+            (stale?'<span class="pill pill-neutral">Stale '+daysSinceContact(l)+'d</span>':'')+
+          '</span>'+
+          '<span class="mt-0.5 block truncate font-mono text-[11px] text-slate-400">'+esc(prettyPhone(l.phone)||'No phone')+'</span>'+
+          '<span class="mt-0.5 block truncate text-[11px] text-slate-500">'+(last?esc(last.text):'No remarks yet')+' <span class="text-slate-600">·</span> '+esc(last?fmtNoteTime(last.at):'—')+'</span>'+
+        '</span>'+
+        '<span class="flex-none text-right"><span class="block text-[11.5px] font-bold text-slate-200">'+esc(fmtBudget(l.budget))+'</span><span class="mt-0.5 block text-[9px] font-bold uppercase '+u.text+'">'+esc(u.label)+'</span></span>'+
+      '</button>'+
+      '<div class="flex flex-none items-center gap-1 pr-2">'+
+        (digits?'<a class="icon-btn" style="height:36px;width:36px" href="tel:+'+digits+'" aria-label="Call '+esc(l.name)+'">'+ICON.phone+'</a>':'')+
+        (wa?'<a class="icon-btn" style="height:36px;width:36px" href="'+wa+'" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp '+esc(l.name)+'">'+ICON.wa+'</a>':'')+
+      '</div></div>';
+  }).join('');
+}
+function kanbanCard(l){
+  const u=urgency(l);
+  const notes=(l.notes||[]).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  const last=notes[notes.length-1];
+  const i=STAGES.indexOf(l.stage);
+  const next=i>=0&&i<STAGES.length-1?STAGES[i+1]:null;
+  const edge=u.key==='overdue'?'#f43f5e':u.key==='today'?'#f59e0b':u.key==='upcoming'?'#10b981':'#334155';
+  return '<article class="kb-card" draggable="true" data-drag="'+l.id+'" data-act="edit" data-id="'+l.id+'" style="border-left-color:'+edge+'">'+
+    '<div class="flex items-start justify-between gap-2"><p class="min-w-0 flex-1 truncate text-[12px] font-bold text-white">'+esc(l.name)+'</p><span class="flex-none text-[10px] font-bold text-slate-300">'+esc(fmtBudget(l.budget))+'</span></div>'+
+    '<p class="mt-0.5 truncate font-mono text-[10px] text-slate-500">'+esc(prettyPhone(l.phone)||'No phone')+'</p>'+
+    '<p class="clamp-2 mt-1.5 text-[10.5px] leading-snug text-slate-400">'+esc(last?last.text:'No remarks yet')+'</p>'+
+    '<div class="mt-2 flex items-center justify-between gap-1"><span class="pill '+u.pill+'">'+esc(u.label)+'</span>'+
+      (next?'<button type="button" data-act="advance" data-id="'+l.id+'" class="flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-line bg-panel2 text-slate-300" aria-label="Move to '+esc(STAGE_SHORT[next])+'" title="Move to '+esc(STAGE_SHORT[next])+'"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>':'<span class="text-[9px] font-bold uppercase text-slate-600">Closed</span>')+
+    '</div></article>';
+}
+function renderKanban(leads){
+  const host=$('#kanbanWrap');if(!host)return;
+  host.innerHTML=STAGES.map(function(stage){
+    const items=leads.filter(l=>l.stage===stage);
+    const total=items.reduce((s,l)=>s+(Number(l.budget)||0),0);
+    const dot=stage===STAGES[0]?'bg-rose-400':stage===STAGES[1]?'bg-amber-400':stage===STAGES[2]?'bg-sky-400':'bg-slate-400';
+    return '<section class="kb-col">'+
+      '<header class="flex items-center gap-2 border-b border-line/70 px-3 py-2.5"><span class="h-2 w-2 flex-none rounded-full '+dot+'"></span>'+
+        '<p class="min-w-0 flex-1 truncate text-[11px] font-extrabold uppercase tracking-wide text-slate-300">'+esc(STAGE_SHORT[stage])+'</p>'+
+        '<span class="text-[10px] font-bold text-slate-500">'+items.length+'</span></header>'+
+      '<p class="px-3 pt-1.5 text-[9.5px] font-semibold uppercase tracking-wide text-slate-500">'+esc(fmtBudget(total))+' pipeline</p>'+
+      '<div class="kb-body" data-drop="'+esc(stage)+'">'+
+        (items.length?items.map(kanbanCard).join(''):'<p class="rounded-lg border border-dashed border-line/70 px-2 py-5 text-center text-[10px] text-slate-600">Drop leads here</p>')+
+      '</div></section>';
+  }).join('');
+}
+function moveLeadStage(id,stage){
+  const lead=leadById(id);
+  if(!lead||!stage||lead.stage===stage)return;
+  const from=lead.stage;
+  lead.stage=stage;
+  lead.updatedAt=new Date().toISOString();
+  if(stage==='Closed')lead.followUp='';
+  if(state.auto.cadence&&!lead.followUp&&stage!=='Closed')lead.followUp=cadenceDate(stage);
+  logAuto('stage',lead.name+': '+(STAGE_SHORT[from]||from)+' → '+(STAGE_SHORT[stage]||stage),lead.id);
+  saveLeads();
+  renderAll();
+  syncLead(lead);
+  toast(lead.name+' moved to '+(STAGE_SHORT[stage]||stage));
+}
+function advanceStage(id){
+  const lead=leadById(id);if(!lead)return;
+  const i=STAGES.indexOf(lead.stage);
+  if(i<0||i>=STAGES.length-1)return;
+  moveLeadStage(id,STAGES[i+1]);
+}
+
+/* -------------------------------- import -------------------------------- */
+const CSV_FIELDS=[
+  {key:'name',label:'Client name',syn:['name','client','client name','contact','contact name','customer','customer name','full name','lead name','prospect','buyer name']},
+  {key:'phone',label:'Phone',syn:['phone','phone number','mobile','mobile no','mobile number','contact number','contact no','whatsapp','whatsapp number','tel','telephone','number']},
+  {key:'budget',label:'Budget (AED)',syn:['budget','budget aed','budget (aed)','price','price range','max budget','expected price']},
+  {key:'areas',label:'Preferred areas',syn:['area','areas','location','preferred location','preferred area','community','project','project name','property','location preference','interest area']},
+  {key:'stage',label:'Lead stage',syn:['stage','status','lead status','lead stage','interest level','temperature']},
+  {key:'strategy',label:'Strategy',syn:['strategy','intent','purpose','buyer type','investment type','requirement type']},
+  {key:'followUp',label:'Follow-up',syn:['follow up','follow-up','followup','next follow up','next follow-up','next followup','callback','callback date','appointment','next call']},
+  {key:'nextAction',label:'Next action',syn:['next action','next step','task','to do','todo','action']},
+  {key:'remark',label:'Remark / message',syn:['message','remark','remarks','comment','comments','enquiry','inquiry','requirement','requirements','details','description','notes']},
+  {key:'remark2',label:'First call remark',syn:['first call remark','first call notes','call remark','initial remark','first remark','enquiry remark']},
+  {key:'remark3',label:'Meeting / last remark',syn:['meeting remark','meeting notes','follow up remark','follow up note','follow up status','last remark']}
+];
+const AREA_KEYWORDS=['jvc','jumeirah village circle','business bay','dubai marina','downtown dubai','downtown','palm jumeirah','dubai hills estate','dubai hills','arabian ranches','arjan','al barsha','jlt','jumeirah lakes towers','difc','mirdif','dubai south','damac hills','damac lagoons','sobha hartland','al furjan','town square','motor city','dubai sports city','sports city','silicon oasis','international city','deira','bur dubai','emirates hills','the springs','the meadows','emaar beachfront','bluewaters','city walk','dubai creek harbour','creek harbour','tilal al ghaf','the valley','serena','villanova','mohammed bin rashid city','mbr city','off-plan','off plan','jumeirah'];
+const AREA_LABELS={'jvc':'JVC','jlt':'JLT','difc':'DIFC','mbr city':'MBR City','off-plan':'Off-Plan','off plan':'Off-Plan','downtown':'Downtown Dubai','downtown dubai':'Downtown Dubai','dubai hills':'Dubai Hills','dubai creek harbour':'Dubai Creek Harbour','creek harbour':'Dubai Creek Harbour','dubai sports city':'Dubai Sports City','sports city':'Sports City','jumeirah village circle':'Jumeirah Village Circle','jumeirah lakes towers':'JLT','mohammed bin rashid city':'MBR City'};
+
+let csvState={headers:[],rows:[],mapping:{},hasHeader:true,fileName:'',width:0};
+let pastedFields={name:'',phone:'',budget:0,areas:'',raw:''};
+let pendingBackup=null;
+
+function parseCsv(text){
+  const src=String(text||'').replace(/^\uFEFF/,'');
+  const firstLine=src.split(/\r?\n/)[0]||'';
+  const counts={',':0,';':0,'\t':0};
+  for(let i=0;i<firstLine.length;i++){if(counts.hasOwnProperty(firstLine[i]))counts[firstLine[i]]++}
+  let delim=',';
+  if(counts[';']>counts[',']&&counts[';']>=counts['\t'])delim=';';
+  else if(counts['\t']>counts[',']&&counts['\t']>counts[';'])delim='\t';
+  const rows=[];let row=[];let field='';let quoted=false;
+  for(let i=0;i<src.length;i++){
+    const c=src[i];
+    if(quoted){
+      if(c==='"'){ if(src[i+1]==='"'){field+='"';i++} else quoted=false }
+      else field+=c;
+      continue;
+    }
+    if(c==='"'){quoted=true;continue}
+    if(c===delim){row.push(field);field='';continue}
+    if(c==='\r')continue;
+    if(c==='\n'){row.push(field);rows.push(row);row=[];field='';continue}
+    field+=c;
+  }
+  if(field!==''||row.length){row.push(field);rows.push(row)}
+  return rows.filter(function(r){return r.some(function(v){return String(v).trim()!==''})});
+}
+function normHeader(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()}
+function autoMapCsv(headers){
+  const norm=headers.map(normHeader);
+  const map={};
+  CSV_FIELDS.forEach(function(f){
+    let idx=-1;
+    const syn=f.syn.map(normHeader);
+    for(let i=0;i<norm.length;i++){ if(norm[i]&&syn.indexOf(norm[i])>=0){idx=i;break} }
+    if(idx<0){
+      for(let i=0;i<norm.length;i++){
+        if(norm[i]&&syn.some(function(s){return norm[i].indexOf(s)>=0})){idx=i;break}
+      }
+    }
+    /* A sheet with both "Follow Up" and "Follow Up Date" means the date column. */
+    if(f.key==='followUp'){
+      for(let i=0;i<norm.length;i++){
+        if(norm[i]&&norm[i].indexOf('follow')>=0&&norm[i].indexOf('date')>=0){idx=i;break}
+      }
+    }
+    map[f.key]=idx;
+  });
+  return map;
+}
+function inferMappingFromValues(rows,width){
+  const sample=rows.slice(0,15);
+  const map={name:-1,phone:-1,budget:-1,areas:-1,stage:-1,strategy:-1,followUp:-1,nextAction:-1,remark:-1};
+  let nameSet=false;
+  for(let i=0;i<width;i++){
+    const vals=sample.map(function(r){return String(r[i]||'').trim()}).filter(Boolean);
+    if(!vals.length)continue;
+    const phoneHits=vals.filter(function(v){return /^[+]?[\d\s().-]{8,22}$/.test(v)&&v.replace(/\D/g,'').length>=9}).length/vals.length;
+    const budgetHits=vals.filter(function(v){return !/^\d{4}-\d{1,2}-\d{1,2}/.test(v)&&parseBudgetValue(v)>=50000}).length/vals.length;
+    const areaHit=vals.some(function(v){const lv=v.toLowerCase();return AREA_KEYWORDS.some(function(k){return lv.indexOf(k)>=0})});
+    if(map.phone<0&&phoneHits>=0.6){map.phone=i;continue}
+    if(map.budget<0&&budgetHits>=0.6){map.budget=i;continue}
+    if(map.areas<0&&areaHit){map.areas=i;continue}
+    if(!nameSet&&/^[A-Za-z][A-Za-z' .-]{2,40}$/.test(vals[0])){map.name=i;nameSet=true}
+  }
+  if(map.remark<0){
+    const used=[map.name,map.phone,map.budget,map.areas].filter(function(i){return i>=0});
+    let best=-1,bestLen=0;
+    for(let i=0;i<width;i++){
+      if(used.indexOf(i)>=0)continue;
+      const avg=sample.reduce(function(s,r){return s+String(r[i]||'').trim().length},0)/sample.length;
+      if(avg>bestLen){bestLen=avg;best=i}
+    }
+    if(best>=0&&bestLen>=18)map.remark=best;
+  }
+  return map;
+}
+function parseBudgetValue(v){
+  const s=String(v==null?'':v).replace(/aed/gi,' ').replace(/درهم/g,' ').replace(/,/g,'').trim();
+  const m=s.match(/(\d+(?:\.\d+)?)\s*(m|million|mn|k|thousand)?/i);
+  if(!m)return 0;
+  let n=Number(m[1]);
+  const suf=String(m[2]||'').toLowerCase();
+  if(suf==='m'||suf==='million'||suf==='mn')n*=1e6;
+  else if(suf==='k'||suf==='thousand')n*=1000;
+  if(!n||n<1000)return 0;
+  return Math.round(n);
+}
+function mapStage(v){
+  const s=String(v||'').toLowerCase();
+  if(/closed|won|lost|sold|deal done/.test(s))return STAGES[3];
+  if(/hot|ready|immediate|urgent|now/.test(s))return STAGES[0];
+  if(/nurture|long|cold|future|later/.test(s))return STAGES[2];
+  return STAGES[1];
+}
+function mapStrategy(v){
+  const s=String(v||'').toLowerCase();
+  if(/yield|roi|rental|rent|invest/.test(s))return STRATEGIES[1];
+  if(/distress|urgent sale|bank/.test(s))return STRATEGIES[3];
+  if(/flip|appreciation|capital|resale/.test(s))return STRATEGIES[0];
+  if(/end use|end-user|enduser|self|family|live/.test(s))return STRATEGIES[2];
+  return STRATEGIES[2];
+}
+function parseFollowUpValue(v){
+  const s=String(v||'').trim();
+  if(!s)return '';
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{2})/);
+  if(m)return m[1]+'-'+pad2(m[2])+'-'+pad2(m[3])+'T'+pad2(m[4])+':'+pad2(m[5]);
+  m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m)return m[1]+'-'+pad2(m[2])+'-'+pad2(m[3])+'T10:00';
+  m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(?:[ ,]+(\d{1,2}):(\d{2}))?/);
+  if(m){
+    let y=m[3];
+    if(y.length===2)y='20'+y;
+    return y+'-'+pad2(m[2])+'-'+pad2(m[1])+'T'+pad2(m[4]||'10')+':'+pad2(m[5]||'00');
+  }
+  const d=toDate(s);
+  if(!d||d.getFullYear()<2000)return '';
+  return toLocalInput(d);
+}
+function csvColumnLabel(i){const h=csvState.headers[i];return (h&&String(h).trim())?String(h).trim():'Column '+(i+1)}
+function renderCsvMapping(){
+  const host=$('#csvMapping');if(!host)return;
+  if(!csvState.rows.length){host.innerHTML='';return}
+  host.innerHTML=CSV_FIELDS.map(function(f){
+    const opts='<option value="-1">— none —</option>'+Array.from({length:csvState.width},function(_,i){
+      return '<option value="'+i+'"'+(csvState.mapping[f.key]===i?' selected':'')+'>'+esc(csvColumnLabel(i))+'</option>';
+    }).join('');
+    return '<div class="map-row"><span>'+esc(f.label)+'</span><select data-map="'+f.key+'" aria-label="'+esc(f.label)+' column">'+opts+'</select></div>';
+  }).join('');
+}
+function readCsvMapping(){
+  const map={};
+  $$('#csvMapping select[data-map]').forEach(function(s){map[s.getAttribute('data-map')]=Number(s.value)});
+  csvState.mapping=map;
+  return map;
+}
+function renderCsvPreview(){
+  const host=$('#csvPreview');if(!host)return;
+  const start=csvState.hasHeader?1:0;
+  const rows=csvState.rows.slice(start,start+3);
+  const cols=CSV_FIELDS.map(function(f){return {f:f,i:csvState.mapping[f.key]}}).filter(function(x){return x.i>=0});
+  if(!rows.length||!cols.length){host.classList.add('hidden');host.innerHTML='';return}
+  host.classList.remove('hidden');
+  host.innerHTML='<table><thead><tr>'+cols.map(function(x){return '<th>'+esc(x.f.label)+'</th>'}).join('')+'</tr></thead><tbody>'+
+    rows.map(function(r){return '<tr>'+cols.map(function(x){return '<td>'+esc(String(r[x.i]||'').slice(0,40))+'</td>'}).join('')+'</tr>'}).join('')+
+    '</tbody></table>';
+}
+function loadCsvText(text,fileName){
+  const rows=parseCsv(text);
+  if(!rows.length){toast('That file has no rows','warn');return}
+  const width=rows.reduce(function(m,r){return Math.max(m,r.length)},0);
+  const first=rows[0].map(function(v){return String(v||'').trim()});
+  const normFirst=first.map(normHeader);
+  const looksHeader=CSV_FIELDS.some(function(f){return f.syn.map(normHeader).some(function(s){return normFirst.indexOf(s)>=0})});
+  csvState={headers:looksHeader?first:[],rows:rows,mapping:{},hasHeader:looksHeader,fileName:fileName||'CSV',width:width};
+  csvState.mapping=looksHeader?autoMapCsv(first):inferMappingFromValues(rows,width);
+  renderCsvMapping();
+  renderCsvPreview();
+  $('#csvMeta').textContent=csvState.fileName+' · '+(rows.length-(looksHeader?1:0))+' rows · '+width+' columns · check the mapping below';
+  $('#csvImportBtn').disabled=false;
+  $('#csvImportBtn').textContent='Import '+(rows.length-(looksHeader?1:0))+' rows';
+}
+function importCsv(){
+  const map=readCsvMapping();
+  if(map.name<0&&map.phone<0){toast('Map at least the name or the phone column','warn');return}
+  const start=csvState.hasHeader?1:0;
+  const dedupe=$('#csvDedupe').checked;
+  const seen=new Set(state.leads.map(function(l){return digitsOnly(l.phone)}).filter(Boolean));
+  const now=new Date().toISOString();
+  const added=[];
+  let skipped=0,ignored=0;
+  csvState.rows.slice(start).forEach(function(r){
+    const cell=function(key){const i=map[key];return i>=0?String(r[i]||'').trim():''};
+    const name=cell('name');
+    const phone=normalizePhone(cell('phone'));
+    if(!name&&!phone){ignored++;return}
+    const digits=digitsOnly(phone);
+    if(dedupe&&digits&&seen.has(digits)){skipped++;return}
+    if(digits)seen.add(digits);
+    const lead={
+      id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+      name:name||'Imported lead',
+      phone:phone,
+      stage:mapStage(cell('stage')),
+      strategy:mapStrategy(cell('strategy')),
+      budget:parseBudgetValue(cell('budget')),
+      areas:cell('areas'),
+      followUp:parseFollowUpValue(cell('followUp')),
+      nextAction:cell('nextAction'),
+      notes:[],
+      createdAt:now,
+      updatedAt:now
+    };
+    const noteCols=[['remark',''],['remark2','First call: '],['remark3','Meeting: ']];
+    const usedCols=new Set();
+    noteCols.forEach(function(p){
+      const ci=map[p[0]];
+      if(ci<0||usedCols.has(ci))return;
+      usedCols.add(ci);
+      const txt=String(r[ci]||'').trim();
+      if(txt)lead.notes.push({at:now,text:(p[1]+txt).slice(0,1500)});
+    });
+    added.push(lead);
+  });
+  if(!added.length){toast('Nothing imported — check the column mapping','warn');return}
+  state.leads=added.concat(state.leads);
+  saveLeads();
+  renderAll();
+  renderSettings();
+  enqueue({type:'batch',data:{leads:added,habits:[]}});
+  closeModal('importModal');
+  toast('Imported '+added.length+' lead'+(added.length===1?'':'s')+(skipped?' · '+skipped+' duplicates skipped':'')+(ignored?' · '+ignored+' empty rows':''));
+}
+function restoreBackup(data,replace){
+  if(!data||typeof data!=='object'){toast('That file is not a Deal Desk backup','warn');return}
+  const leads=Array.isArray(data)?data:(Array.isArray(data.leads)?data.leads:null);
+  if(!leads){toast('No leads found in that file','warn');return}
+  if(replace){
+    if(!window.confirm('Erase this device’s leads and habits, then restore the backup?'))return;
+    state.leads=[];
+    state.habits={};
+    state.tombstones={};
+    saveTombstones();
+  }
+  const result=mergeRemote({leads:leads,habits:Array.isArray(data.habits)?data.habits:[],deleted:[]});
+  saveLeads();saveHabits();saveTombstones();
+  renderAll();
+  renderSettings();
+  closeModal('importModal');
+  toast('Restored '+result.remoteLeads+' lead'+(result.remoteLeads===1?'':'s')+' · '+result.added+' new, '+result.updated+' updated'+(result.pruned?' · '+result.pruned+' deleted skipped':''));
+}
+function readTextFile(file,cb){
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(){cb(String(reader.result||''))};
+  reader.onerror=function(){toast('Could not read that file','error')};
+  reader.readAsText(file);
+}
+
+function areaLabel(k){return AREA_LABELS[k]||k.replace(/\b[a-z]/g,function(c){return c.toUpperCase()})}
+function cleanName_(v){
+  const s=String(v||'').replace(/[.,;:!]+$/,'').replace(/\s+/g,' ').trim();
+  const words=s.split(' ');
+  const keep=[];
+  for(let i=0;i<words.length;i++){
+    if(i>0&&!/^[A-Z][A-Za-z'.\-]*$/.test(words[i]))break;
+    if(!/^[A-Za-z][A-Za-z'.\-]*$/.test(words[i])&&i===0)return '';
+    keep.push(words[i]);
+    if(keep.length===3)break;
+  }
+  return keep.join(' ').slice(0,60);
+}
+function extractEnquiry(text){
+  const raw=String(text||'');
+  const out={name:'',phone:'',budget:0,areas:'',raw:raw};
+  const phonePatterns=[
+    /(?:\+\s?971|00971|971|0)\s?5\d(?:[\s\-.]?\d){7}/,
+    /(?:\+\s?971|00971|971|0)\s?[2-9]\d(?:[\s\-.]?\d){6,8}/,
+    /\+\d{1,3}[\s\-.]?\d{2,4}[\s\-.]?\d{3,4}[\s\-.]?\d{3,4}/
+  ];
+  for(let i=0;i<phonePatterns.length;i++){
+    const m=raw.match(phonePatterns[i]);
+    if(m){out.phone=normalizePhone(m[0]);break}
+  }
+  const bm=raw.match(/(?:aed|درهم)\s*([\d][\d,.\s]*)\s*(m|million|mn|k|thousand)?/i)||
+           raw.match(/\b([\d][\d,.]*)\s*(m|million|mn)\b/i)||
+           raw.match(/(?:budget|price|around|upto|up to)\D{0,14}([\d][\d,.\s]*)(m|million|mn|k)?/i);
+  if(bm)out.budget=parseBudgetValue(bm[0]);
+  const hits=[];
+  AREA_KEYWORDS.forEach(function(k){
+    const re=new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+    if(re.test(raw))hits.push(k);
+  });
+  hits.sort(function(a,b){return b.length-a.length});
+  const picked=[];
+  hits.forEach(function(k){
+    if(picked.some(function(p){return p.toLowerCase().indexOf(k.toLowerCase())>=0}))return;
+    picked.push(k);
+  });
+  out.areas=picked.map(areaLabel).slice(0,4).join(', ');
+
+  const labelled=raw.match(/(?:name|client|customer|lead)\s*[:\-]\s*([A-Za-z][A-Za-z'.\- ]{1,40})/i);
+  if(labelled)out.name=cleanName_(labelled[1]);
+  if(!out.name){
+    const intro=raw.match(/(?:this is|i am|my name is|here is)\s+([A-Za-z][A-Za-z'.\-]+(?:\s+[A-Za-z][A-Za-z'.\-]+)?)/i);
+    if(intro)out.name=cleanName_(intro[1]);
+  }
+  if(!out.name){
+    const lines=raw.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean);
+    for(let i=0;i<lines.length;i++){
+      const cand=cleanName_(lines[i].replace(/^(hi|hello|hey|dear|good morning|good afternoon)\b[ ,:!-]*/i,''));
+      if(!cand)continue;
+      const words=cand.split(/\s+/);
+      if(words.length<2||words.length>4)continue;
+      if(/(aed|budget|looking|need|want|interested|apartment|villa|bedroom|br|jvc|marina|bay)\b/i.test(cand))continue;
+      if(out.areas&&out.areas.toLowerCase().indexOf(cand.toLowerCase())>=0)continue;
+      out.name=cand;break;
+    }
+  }
+  return out;
+}
+function renderPastePreview(){
+  const host=$('#pastePreview');if(!host)return;
+  const f=pastedFields;
+  const parts=[];
+  if(f.name)parts.push(['Name',f.name]);
+  if(f.phone)parts.push(['Phone',f.phone]);
+  if(f.budget)parts.push(['Budget',fmtBudget(f.budget)]);
+  if(f.areas)parts.push(['Areas',f.areas]);
+  host.innerHTML=parts.length
+    ? '<div class="flex flex-wrap gap-1.5">'+parts.map(function(p){return '<span class="a-chip">'+esc(p[0])+': <b class="text-slate-200">'+esc(p[1])+'</b></span>'}).join('')+'</div>'
+    : '<span class="text-slate-500">Nothing recognised yet — you can still open the form and type it in.</span>';
+  $('#pasteUseBtn').disabled=!f.raw.trim();
+}
+function useEnquiry(){
+  const f=pastedFields;
+  if(!f.raw.trim()){toast('Paste an enquiry first','warn');return}
+  closeModal('importModal');
+  openLeadModal(null,{name:f.name,phone:f.phone,budget:f.budget,areas:f.areas,remark:f.raw});
+}
+function setImportTab(tab){
+  $$('#importModal [data-imp-tab]').forEach(function(b){b.classList.toggle('tab-active',b.getAttribute('data-imp-tab')===tab)});
+  $$('#importModal [data-imp-panel]').forEach(function(p){p.classList.toggle('hidden',p.getAttribute('data-imp-panel')!==tab)});
+}
+function openImport(tab){setImportTab(tab||'paste');openModal('importModal')}
+
+function renderAll(){renderDaily();renderLeads()}
+function bindEvents(){
+  const on=function(sel,ev,fn){const el=$(sel);if(el)el.addEventListener(ev,fn)};
+  on('#addLeadBtn','click',function(){openLeadModal(null)});
+  on('#emptyAddBtn','click',function(){openLeadModal(null)});
+  on('#importBtn','click',function(){openImport('paste')});
+  on('#importSettingsBtn','click',function(){openImport('json')});
+  on('#importModal','click',function(e){
+    const t=e.target.closest('[data-imp-tab]');
+    if(t)setImportTab(t.getAttribute('data-imp-tab'));
+  });
+  on('#pasteInput','input',function(e){
+    pastedFields=extractEnquiry(e.target.value);
+    renderPastePreview();
+  });
+  on('#pasteUseBtn','click',useEnquiry);
+  on('#pasteClearBtn','click',function(){
+    $('#pasteInput').value='';
+    pastedFields=extractEnquiry('');
+    renderPastePreview();
+  });
+  on('#csvFile','change',function(e){
+    const file=e.target.files&&e.target.files[0];
+    if(!file)return;
+    readTextFile(file,function(text){loadCsvText(text,file.name)});
+  });
+  on('#csvMapping','change',function(){readCsvMapping();renderCsvPreview()});
+  on('#csvImportBtn','click',importCsv);
+  on('#jsonFile','change',function(e){
+    const file=e.target.files&&e.target.files[0];
+    if(!file)return;
+    readTextFile(file,function(text){
+      let data;
+      try{data=JSON.parse(text)}catch(err){toast('That file is not valid JSON','error');return}
+      pendingBackup=data;
+      const leads=Array.isArray(data)?data:(Array.isArray(data.leads)?data.leads:[]);
+      const habits=Array.isArray(data&&data.habits)?data.habits.length:0;
+      $('#jsonMeta').textContent=file.name+' · '+leads.length+' leads'+(habits?' · '+habits+' habit days':'');
+      $('#jsonRestoreBtn').disabled=false;
+      $('#jsonRestoreBtn').textContent='Restore '+leads.length+' leads';
+    });
+  });
+  on('#jsonRestoreBtn','click',function(){
+    if(!pendingBackup){toast('Choose a backup file first','warn');return}
+    restoreBackup(pendingBackup,$('#jsonReplace').checked);
+  });
+  on('#settingsBtn','click',openSettings);
+  on('#syncBadge','click',openSettings);
+  on('#dailyToggle','click',toggleDaily);
+  on('#habitList','click',function(e){
+    if(e.target.closest('[data-call]')){addCall();return}
+    const h=e.target.closest('[data-habit]');
+    if(h)toggleHabit(h.dataset.habit);
+  });
+  on('#searchInput','input',function(e){state.ui.search=e.target.value;saveUi();renderLeads()});
+  on('#clearSearch','click',function(){state.ui.search='';$('#searchInput').value='';saveUi();renderLeads()});
+  on('#filterTabs','click',function(e){
+    const b=e.target.closest('[data-filter]');if(!b)return;
+    state.ui.filter=b.dataset.filter;saveUi();renderLeads();
+  });
+  on('#leadList','click',onLeadAction);
+  on('#compactList','click',onLeadAction);
+  on('#kanbanWrap','click',onLeadAction);
+  on('#viewToggle','click',function(e){const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
+  on('#autoStrip','click',function(e){const b=e.target.closest('[data-jump]');if(b){state.ui.filter=b.dataset.jump;saveUi();renderLeads()}});
+  on('#runAutoBtn','click',function(){runAutomations(false)});
+  on('#kanbanWrap','dragstart',function(e){const c=e.target.closest('[data-drag]');if(!c)return;e.dataTransfer.setData('text/plain',c.getAttribute('data-drag'));e.dataTransfer.effectAllowed='move';c.classList.add('dragging')});
+  on('#kanbanWrap','dragend',function(e){const c=e.target.closest('[data-drag]');if(c)c.classList.remove('dragging');$$('.kb-body.drop-hot').forEach(z=>z.classList.remove('drop-hot'))});
+  on('#kanbanWrap','dragover',function(e){const z=e.target.closest('[data-drop]');if(!z)return;e.preventDefault();z.classList.add('drop-hot')});
+  on('#kanbanWrap','dragleave',function(e){const z=e.target.closest('[data-drop]');if(z)z.classList.remove('drop-hot')});
+  on('#kanbanWrap','drop',function(e){const z=e.target.closest('[data-drop]');if(!z)return;e.preventDefault();z.classList.remove('drop-hot');const id=e.dataTransfer.getData('text/plain');if(id)moveLeadStage(id,z.getAttribute('data-drop'))});
+  on('#leadForm','submit',onSaveLead);
+  on('#deleteLeadBtn','click',onDeleteLead);
+  on('#remarkForm','submit',onSaveRemark);
+  on('#settingsForm','submit',onSaveSettings);
+  on('#tgSaveBtn','click',function(){saveTelegram()});
+  on('#tgDetectBtn','click',detectTelegramChat);
+  on('#tgTestBtn','click',testTelegram);
+  on('#draftVariants','click',function(e){
+    const b=e.target.closest('[data-draft-variant]');if(!b)return;
+    draftVariant=b.dataset.draftVariant;
+    renderDraftVariants();
+    $('#draftText').value=buildDraft(leadById(draftLeadId),draftVariant);
+    syncDraftWa();
+  });
+  on('#draftText','input',syncDraftWa);
+  on('#draftCopyBtn','click',async function(){
+    const ok=await copyText($('#draftText').value||'');
+    toast(ok?'Draft copied':'Copy blocked — long-press the text instead',ok?'':'error');
+  });
+  on('#draftSentBtn','click',markDraftSent);
+  on('#pullBtn','click',function(){pullFromSheet($('#pullBtn'))});
+  on('#exportJsonBtn','click',exportJson);
+  on('#exportCsvBtn','click',exportCsv);
+  on('#resetBtn','click',resetAll);
+  $$('.js-clear-samples').forEach(function(b){b.addEventListener('click',clearSamples)});
+  on('#f_phone','blur',function(e){e.target.value=prettyPhone(e.target.value)});
+  on('#areaChips','click',function(e){
+    const b=e.target.closest('[data-area]');if(!b)return;
+    const input=$('#f_areas');
+    const parts=input.value.split(',').map(s=>s.trim()).filter(Boolean);
+    if(parts.indexOf(b.dataset.area)<0)parts.push(b.dataset.area);
+    input.value=parts.join(', ');
+  });
+  document.addEventListener('click',function(e){
+    const c=e.target.closest('[data-close]');
+    if(c)closeModal(c.dataset.close);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTopModal()});
+  window.addEventListener('online',function(){if(syncQueue.length)processQueue()});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){checkDayRollover();renderAll()}});
+}
+
+loadState();
+loadAuto();
+bindEvents();
+$('#searchInput').value=state.ui.search||'';
+renderAll();
+renderSettings();
+setSyncBadge(hasWebhook()?'cloud':'local');
+runAutomations(true);
+if(state.auto.autoPull&&hasWebhook())pullFromSheet(null);
+setInterval(function(){checkDayRollover();renderDaily();renderLeads();runAutomations(true)},60000);
+})();
+</script>
+</body>
+</html>
